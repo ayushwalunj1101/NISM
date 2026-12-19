@@ -424,6 +424,7 @@ function finish(){clearInterval(tick);T.done=true;const ex=T.mode=='exam';let r=
  const tt=store.get('topic',{});Object.entries(tp).forEach(([k,x])=>{const y=tt[k]??=[0,0];y[0]+=x[0];y[1]+=x[1]});store.set('topic',tt);
  const n=r+w+b,marks=ex?r-.25*w:r,p=n?Math.max(0,marks/n*100):0;
  if(ex){const h=store.get('hist',[]);h.push({d:Date.now(),m:marks,n,p});store.set('hist',h.slice(-12))}
+ if(T.mode=='all'){const h=store.get('allres',[]);h.push({d:Date.now(),m:r,n,of:T.qs.length,p});store.set('allres',h.slice(-6))}
  const weak=Object.entries(tp).sort((a,c)=>a[1][0]/a[1][1]-c[1][0]/c[1][1]);
  $('#test').innerHTML=`<div class="score">${Math.round(p)}%</div><p class="meta">${ex?`${marks} out of ${n} marks. ${r} right, ${w} wrong (−${(w*.25)}), ${b} blank.`:`${r} right out of ${n}.`}</p>
  <p>${ex?(p>=75?'You are past the 75% target for this chapter. One more test at this level and you can move on.':p>=60?'This would pass, but with little room. Re-read the weakest topics below and try again.':'Below the 60% pass mark. Re-read the weakest topics below before the next test.'):'Wrong answers are saved under Mistakes, so you can retry them later.'}</p>

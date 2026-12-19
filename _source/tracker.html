@@ -69,14 +69,14 @@
 
 <section id="marks">
 <h2>Where your 100 marks stand</h2>
-<p class="meta">Each box is one chapter, in order from 1 to 15. A wider box carries more marks in the exam. The filled part is your best chapter-test score.</p>
+<p class="meta">Each box is one chapter, in order from 1 to 15. A wider box carries more marks in the exam. The filled part is your best test score in that chapter.</p>
 <div class="strip" id="strip"></div>
 <p class="sum" id="sum"></p>
 </section>
 
 <section id="chapters">
 <h2>Chapters</h2>
-<p class="meta">Tick <b>Read</b> and <b>Revised</b> yourself. <b>Questions tried</b> ticks itself once you have tried three quarters of the chapter's theory questions, and <b>Test</b> ticks itself when you score 75% or more in a chapter test. A chapter is finished when the first three are ticked.</p>
+<p class="meta"><b>A chapter is finished when Test is ticked.</b> Test ticks itself when you score 75% or more, either in a chapter test or by finishing All questions. <b>Questions tried</b> ticks itself once you have tried three quarters of the theory questions. Tick <b>Read</b> and <b>Revised</b> yourself. You can also tick any empty box by hand.</p>
 <div id="chs"></div>
 </section>
 
@@ -94,7 +94,8 @@
 </section>
 
 <section id="tests">
-<h2>Chapter tests taken</h2>
+<h2>Tests taken</h2>
+<p class="meta">Chapter tests, and All questions runs where you answered at least three quarters of the questions.</p>
 <div id="hist"></div>
 </section>
 
@@ -140,9 +141,12 @@ $('#theme').onclick=()=>setTh(th=='dark'?'light':'dark');
 // everything known about one chapter
 function stat([n,nm,w],M){const id='ch'+n,b=BUILT[n],hist=LS(id+'hist',[]),al=LS(id+'all',null),tried=new Set(Object.keys(LS(id+'seen',{})).filter(k=>k[0]=='b'));
  if(al&&al.qs)al.qs.forEach((q,i)=>{if(al.a[i]!=null&&String(q.id)[0]=='b')tried.add(q.id)});
- const best=hist.length?Math.max(...hist.map(h=>h.p)):null,pa=!!b&&tried.size>=.75*b.bank,ta=best!=null&&best>=75;
- const s={n,name:b?b.name:nm,w,b,hist,al,tried:tried.size,best,read:!!M.read[n],pa,prac:pa||!!M.prac[n],ta,test:ta||!!M.test[n],rev:!!M.rev[n],miss:LS(id+'miss',[]),due:DUE[n]};
- s.steps=s.read+s.prac+s.test;s.done=s.steps==3;return s}
+ const ar=LS(id+'allres',[]),full=ar.filter(x=>x.n>=.75*x.of).map(x=>({...x,k:'All questions'}));
+ // an All questions run finished before results were kept: work the score out from the topic scores
+ if(b&&!ar.length&&!al){const tt=Object.values(LS(id+'topic',{})),tn=tt.reduce((a,x)=>a+x[1],0),tr=tt.reduce((a,x)=>a+x[0],0);if(tn>=.75*b.total&&tried.size>=.75*b.bank)full.push({d:0,m:tr,n:tn,p:tr/tn*100,k:'All questions'})}
+ const tests=[...hist.map(h=>({...h,k:'Chapter test'})),...full],best=tests.length?Math.max(...tests.map(h=>h.p)):null,pa=!!b&&tried.size>=.75*b.bank,ta=best!=null&&best>=75;
+ const s={n,name:b?b.name:nm,w,b,tests,al,tried:tried.size,best,pa,prac:pa||!!M.prac[n],ta,test:ta||!!M.test[n],rev:!!M.rev[n],miss:LS(id+'miss',[]),due:DUE[n]};
+ s.done=s.test;s.ra=s.done&&!M.read[n];s.read=s.done||!!M.read[n];s.steps=s.read+s.prac+s.test;return s}
 
 function render(){
  const ae=document.activeElement;if(ae&&ae.matches&&ae.matches('.pw input'))return;
@@ -157,18 +161,18 @@ function render(){
  if(M.exam){const k=Math.round((dt(M.exam)-dt(today))/864e5);lead+=k>0?` Your exam is in ${k} ${k==1?'day':'days'}, on ${fmt(M.exam,{day:'numeric',month:'long'})}.`:k==0?' Your exam is today.':''}
  $('#lead').textContent=lead;
  // four figures
- const cov=S.reduce((a,s)=>a+s.w*s.steps/3,0),left=Math.max(0,Math.round((dt(TARGET)-dt(today))/864e5));
+ const cov=S.reduce((a,s)=>a+(s.done?s.w:s.w*s.steps/3),0),left=Math.max(0,Math.round((dt(TARGET)-dt(today))/864e5));
  $('#figs').innerHTML=`<div><b>${Math.round(cov)}%</b><span>of the syllabus covered, counted by marks</span></div><div><b>${fin} of 15</b><span>chapters finished</span></div><div><b>${left}</b><span>${left==1?'day':'days'} left to 31 December</span></div><div><b>${dur(hrs(today))}</b><span>studied today, out of ${GOAL} hours</span></div>`;
  // the 100 marks
  let inHand=0,tested=0;S.forEach(s=>{if(s.best!=null){inHand+=s.w*s.best/100;tested+=s.w}});
  $('#strip').innerHTML=S.map(s=>`<div style="flex:${s.w} 1 0" title="Chapter ${s.n}: ${esc(s.name)}. ${s.w} ${s.w==1?'mark':'marks'}. ${s.best==null?'Not tested yet.':'Best test '+Math.round(s.best)+'%.'}">${s.w>=5?s.n:'&nbsp;'}<u><i style="width:${s.best??0}%"></i></u></div>`).join('');
- $('#sum').innerHTML=tested?`On your best scores you hold about <b>${num(inHand)}</b> of the <b>${tested}</b> ${tested==1?'mark':'marks'} you have tested so far. <b>${100-tested}</b> marks are not tested yet. The pass mark is 60. This is a rough guide, since a chapter test is not the same as the real paper.`:'No chapter test taken yet. All 100 marks are still open. The pass mark is 60.';
+ $('#sum').innerHTML=tested?`On your best scores you hold about <b>${num(inHand)}</b> of the <b>${tested}</b> ${tested==1?'mark':'marks'} you have tested so far. <b>${100-tested}</b> marks are not tested yet. The pass mark is 60. This is a rough guide, since a chapter test is not the same as the real paper.`:'No test taken yet. All 100 marks are still open. The pass mark is 60.';
  // chapters
  const step=(s,k,on,auto,l,txt)=>`<button class="step${auto?' auto':''}" role="checkbox" aria-checked="${on}" aria-label="${l}, chapter ${s.n}" data-k="${k}" data-n="${s.n}" title="${auto?'Ticked by itself from your results':on?'Click to untick':'Click to tick it yourself'}"><i></i><em>${l}</em>${txt?`<span>${txt}</span>`:''}</button>`;
  $('#chs').innerHTML=`<div class="cr hd"><span>No.</span><span>Chapter</span><span>Read</span><span>Questions tried</span><span>Best test</span><span>Revised</span></div>`+S.map(s=>{const f=s.b?encodeURI(s.b.file):'';
-  const tag=s.done?'<span class="tag g">Finished</span>':s.due<today?'<span class="tag w">Behind plan</span>':s.steps?'<span class="tag">In progress</span>':'';
+  const tag=s.done?'<span class="tag g">Finished</span>':s.due<today?`<span class="tag w">Behind plan: ${s.best!=null?'best score is '+Math.round(s.best)+'%, ':''}needs 75% in a test</span>`:s.steps?'<span class="tag">In progress</span>':'';
   return`<div class="cr"><span class="no">${s.n}</span><div class="nm"><b>${f?`<a href="${f}">${esc(s.name)}</a>`:esc(s.name)}</b><span class="sub">${s.w} ${s.w==1?'mark':'marks'} · planned for ${fmt(s.due)}${f?` · <a href="${f}">Notes</a> · <a href="${f}#test">Tests</a>`:' · notes not made yet'}${s.miss.length?` · ${s.miss.length} ${s.miss.length==1?'mistake':'mistakes'} to retry`:''}${tag?' · '+tag:''}</span></div>
-  ${step(s,'read',s.read,false,'Read')}${step(s,'prac',s.prac,s.pa,'Tried',s.b?`${Math.min(s.tried,s.b.bank)}/${s.b.bank}`:'')}${step(s,'test',s.test,s.ta,'Test',s.best!=null?Math.round(s.best)+'%':'')}${step(s,'rev',s.rev,false,'Revised')}</div>`}).join('');
+  ${step(s,'read',s.read,s.ra,'Read')}${step(s,'prac',s.prac,s.pa,'Tried',s.b?`${Math.min(s.tried,s.b.bank)}/${s.b.bank}`:'')}${step(s,'test',s.test,s.ta,'Test',s.best!=null?Math.round(s.best)+'%':'')}${step(s,'rev',s.rev,false,'Revised')}</div>`}).join('');
  // daily plan
  $('#days').innerHTML=PLAN.map(([d,c,x])=>{const h=hrs(d),q=days[d]?.q||0,ok=c.every(n=>C(n).done),st=d==today?'Today':ok?'Done':d<today?'Open':'';
   return`<div class="pr${d==today?' now':d>today?' fut':''}"><span class="pd">${fmt(d,{weekday:'short',day:'numeric',month:'short'})}</span><span class="pc">${c.map(n=>C(n).done?`<s>Ch ${n} ${esc(C(n).name)}</s>`:`Ch ${n} ${esc(C(n).name)}`).join('; ')}${x?'; '+x:''}</span>
@@ -184,8 +188,8 @@ function render(){
  W.sort((a,b)=>b.m-a.m||a.p-b.p);
  $('#wk').innerHTML=W.length?W.slice(0,10).map(t=>`<div class="tb${t.x[1]?'':' nb'}"><span>${esc(t.label)}<small>Chapter ${t.s.n}${t.m?` · ${t.m} to retry`:''}</small></span><div><i style="width:${t.p*100}%"></i></div><span>${t.x[1]?t.x[0]+'/'+t.x[1]:''}</span><a href="${encodeURI(t.s.b.file)}${t.hash}">Re-read</a></div>`).join(''):'<p>Nothing here yet. Topics show up after you answer a few questions in them.</p>';
  // tests
- const H=S.flatMap(s=>s.hist.map(h=>({...h,s}))).sort((a,b)=>b.d-a.d);
- $('#hist').innerHTML=H.length?H.slice(0,12).map(h=>`<div class="tb"><span>Chapter ${h.s.n}<small>${new Date(h.d).toLocaleDateString('en-IN',{day:'numeric',month:'short'})}, ${new Date(h.d).toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit'})}</small></span><div><i style="width:${h.p}%"></i></div><span>${Math.round(h.p)}%</span><span>${h.m}/${h.n}</span></div>`).join(''):'<p>No chapter test taken yet. Open a chapter, go to Test, and start the chapter test.</p>';
+ const H=S.flatMap(s=>s.tests.map(h=>({...h,s}))).sort((a,b)=>b.d-a.d);
+ $('#hist').innerHTML=H.length?H.slice(0,12).map(h=>`<div class="tb"><span>Chapter ${h.s.n}: ${h.k}<small>${h.d?new Date(h.d).toLocaleDateString('en-IN',{day:'numeric',month:'short'})+', '+new Date(h.d).toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit'}):'Earlier run'}</small></span><div><i style="width:${h.p}%"></i></div><span>${Math.round(h.p)}%</span><span>${h.m}/${h.n}</span></div>`).join(''):'<p>No test taken yet. Open a chapter, go to Test, and take the chapter test or finish All questions.</p>';
  $('#exam').value=M.exam||'';
 }
 
