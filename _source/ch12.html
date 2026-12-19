@@ -1,0 +1,222 @@
+<!--NAME-->Risk and Return<!--/NAME-->
+<!--NOTES-->
+<h1>Risk and return</h1>
+<p class="meta">Chapter 12 carries 7 of the 100 marks. Workbook pages 228–246.</p>
+<p>The whole chapter answers four questions about any investment. Text <mark>marked like this</mark> is what you should be able to recall without looking.</p>
+<div class="map">
+<a href="#returns"><b>What did I earn?</b><span>ROI, annualised return, CAGR</span></a>
+<a href="#risks"><b>What could go wrong?</b><span>Types of risk, and how to measure them</span></a>
+<a href="#adjusted"><b>Was it worth the risk?</b><span>Jensen, Sharpe, Treynor</span></a>
+<a href="#biases"><b>Am I fooling myself?</b><span>Behavioural biases</span></a>
+</div>
+
+<section id="returns" data-t="Measuring returns">
+<h2>Measuring returns</h2>
+<p class="pg">Workbook 12.1–12.2, pages 228–232</p>
+<p>Return comes in two forms: <b>income</b> (interest, dividend, rent) and <b>price gain</b>. Together they are the total return. A price gain counts <mark>even if you have not sold yet</mark>. Gold and other commodities give no periodic income, only price change.</p>
+<p>Profit in rupees tells you little until you compare it with the money put in:</p>
+<div class="f">ROI = (Total returns − Total cost) ÷ Total cost × 100</div>
+<div class="viz"><h4>The workbook example</h4>
+<p>150 shares bought at Rs 25 and sold at Rs 30. Dividend Re 1 per share. Commission Rs 20 each way.</p>
+<div class="flow"><div><span>Money in</span><b>Rs 3,770</b><span>150 × 25, plus 20</span></div><div><span>Money back</span><b>Rs 4,630</b><span>sale 4,480 (150 × 30, less 20) plus dividend 150</span></div><div><span>Return</span><b>23%</b><span>4,630 ÷ 3,770 − 1</span></div></div></div>
+<p>This 23% is the <mark>holding period return</mark>. Its weakness is that it ignores time. 23% in one year is excellent, but 23% in five years is poor. There are two ways to convert it to a yearly rate.</p>
+<div class="tw"><table><tr><th>Measure</th><th>Formula</th><th>Same example</th></tr>
+<tr><td>Simple annualised</td><td>Holding period return ÷ months held × 12<br>(or ÷ days held × 365)</td><td>Held 15 months: 23 ÷ 15 × 12 = 18.4%</td></tr>
+<tr><td>CAGR</td><td>(End value ÷ Beginning value)<sup>1/n</sup> − 1<br>n = years held</td><td>Held 5 years: 1.23<sup>0.2</sup> − 1 = 4.2%</td></tr></table></div>
+<p>Simple annualising ignores compounding. CAGR <mark>assumes the returns are reinvested</mark>, so it is the market's standard measure, <mark>except for periods under one year</mark>.</p>
+<div class="viz live"><h4>Simple annualised return against CAGR</h4><p>Move the sliders. The longer the period, the more the simple method overstates the yearly return.</p>
+<label>Total return <input type="range" id="r1" min="10" max="300" step="5" value="100"><output id="o1"></output></label>
+<label>Years held <input type="range" id="r2" min="1" max="15" value="5"><output id="o2"></output></label>
+<div id="w1" data-alt="Bars comparing simple annualised return with CAGR"></div></div>
+<p>CAGR is a <b>smoothened</b> rate. A 10% CAGR does not mean the investment gave 10% every year. The actual yearly returns may have jumped around, and that jumping around is the risk.</p>
+<h3>When cash flows come on different dates</h3>
+<p>The CAGR formula needs one start value and one end value. If dividends arrive in between, use Excel's <mark>XIRR</mark>: one column of dates, one column of cash flows, with money you pay out entered as negative.</p>
+<div class="f">=XIRR(values, dates)</div>
+<p>Workbook example: −150 on 31 Jul 2011, then +5, +6 and +4 as yearly dividends, then +165 on 15 Jan 2014. XIRR gives 8.06%.</p>
+<div class="trap"><p><b>Common trap.</b> Commission is <b>added</b> to cost when you buy and <b>subtracted</b> from proceeds when you sell. Both reduce your return.</p></div>
+<details class="chk"><summary>Check yourself: Rs 1,00,000 becomes Rs 1,44,000 in 2 years. Simple annualised return and CAGR?</summary><p>Total return is 44%. Simple annualised is 44 ÷ 2 = 22%. CAGR is 1.44<sup>1/2</sup> − 1 = 1.2 − 1 = 20%.</p></details>
+</section>
+
+<section id="risks" data-t="Types of risk">
+<h2>Types of risk</h2>
+<p class="pg">Workbook 12.3, pages 232–236</p>
+<p>Risk is the <mark>volatility and uncertainty in returns</mark>, and in the extreme case the loss of the capital itself. If the actual return can differ from the expected one, there is risk.</p>
+<div class="tw"><table><tr><th>Risk</th><th>What goes wrong</th><th>Remember</th></tr>
+<tr><td>Inflation</td><td>Your money buys less than before</td><td>Also called purchasing power risk. Highest in fixed-return products (bonds, FDs), lower in equity</td></tr>
+<tr><td>Interest rate</td><td>Rates rise, so bond prices fall</td><td>Price and rate move in opposite directions. Also hits debt funds and equity</td></tr>
+<tr><td>Business</td><td>The company's operating profit swings</td><td>Measured by the standard deviation of EBIT or EBITDA (operating profit)</td></tr>
+<tr><td>Market</td><td>The traded price falls</td><td>Only for things traded in a market. Bank deposits have none</td></tr>
+<tr><td>Credit (default)</td><td>The issuer does not pay interest or principal</td><td>AAA and A1 are the safest ratings, D is default. Lower rating means a higher interest rate</td></tr>
+<tr><td>Liquidity</td><td>You cannot sell in time, or only at a poor price</td><td>Signs: wide gap between buy and sell quotes, small quantities, lock-in. Example: Indian corporate bonds for retail investors</td></tr>
+<tr><td>Call</td><td>The issuer repays the bond early</td><td>Only in bonds. Happens when rates fall</td></tr>
+<tr><td>Reinvestment</td><td>Coupons get reinvested at a lower rate</td><td>Rises when rates fall. The cumulative option protects you</td></tr>
+<tr><td>Political</td><td>Unfavourable government action</td><td>Nationalisation, tax changes, licensing</td></tr>
+<tr><td>Country</td><td>The country may fail on its commitments</td><td>Affects all securities issued in that country</td></tr></table></div>
+<p>A government has <mark>no default risk on borrowing in its own currency</mark>, because it can tax or print money. Every other borrower has credit risk.</p>
+<p><b>Real return</b> is roughly the interest rate minus inflation. An 8% bond with 7% inflation really earns 1%. If inflation goes to 9%, it earns about −1%, even though the issuer paid everything on time.</p>
+<h3>Why bond prices move against interest rates</h3>
+<p>You hold a bond paying 8%. If new bonds pay only 7.5%, yours is better, so buyers push its price up. If new bonds pay 9%, nobody wants yours at full price, so it falls. The price stops moving when the old bond's yield (its IRR) matches the market rate.</p>
+<div class="viz"><h4>Price of a bond paying 8% on Rs 100, with 4 years left</h4><p>Drag the market rate, or move along the line.</p>
+<label>Market rate <input type="range" id="r3" min="4" max="12" step="0.25" value="9"><output id="o3"></output></label>
+<div id="w2" data-alt="Line showing bond price falling as market interest rate rises"></div><p class="say" id="s2"></p></div>
+<p>Interest rates link three of these risks, so learn them as one set:</p>
+<div class="tw"><table><tr><th></th><th>Rates fall</th><th>Rates rise</th></tr>
+<tr><td>Bond price</td><td>Goes up</td><td>Goes down</td></tr>
+<tr><td>Call risk</td><td>High: the issuer repays and borrows cheaper</td><td>Low</td></tr>
+<tr><td>Reinvestment risk</td><td>Increases</td><td>Reduces or disappears</td></tr>
+<tr><td>Equity</td><td>Supported</td><td>Hurt: costlier loans, less expansion, and future cash flows are worth less today</td></tr></table></div>
+<details class="chk"><summary>Check yourself: interest rates are expected to fall. Is that good or bad for someone holding a callable bond?</summary><p>Mixed. The price tends to rise, but the issuer is now more likely to call the bond, and the money would then be reinvested at a lower rate. Call risk and reinvestment risk usually come together.</p></details>
+</section>
+
+<section id="systematic" data-t="Systematic and unsystematic">
+<h2>Systematic and unsystematic risk</h2>
+<p class="pg">Workbook 12.3, pages 236–237</p>
+<p>Ask one question: <b>can I remove this risk by holding many different investments?</b></p>
+<div class="two"><div><h3>Systematic: no</h3><p>Hits the whole market. Also called <mark>undiversifiable</mark> risk.</p><ul><li>Reinvestment</li><li>Exchange rate</li><li>Market</li><li>Inflation</li><li>Interest rate</li></ul><p>Memory hook: <b>REMII</b></p></div>
+<div><h3>Unsystematic: yes</h3><p>Specific to one company or a small group. Also called <mark>diversifiable</mark> risk.</p><ul><li>Credit</li><li>Business</li><li>Liquidity</li></ul><p>Memory hook: <b>CBL</b></p></div></div>
+<div class="viz"><h4>What diversification can and cannot do</h4><p>The shape is illustrative, not real data.</p><div id="w3" data-alt="Total risk falls as more stocks are added but never below the systematic level"></div></div>
+<div class="trap"><p><b>Common trap.</b> "Government" does not always mean systematic. If the government cuts spending on infrastructure, only that sector suffers. The workbook calls this <b>unsystematic</b>, because you can hold other sectors. A recession or a general rate hike is systematic.</p></div>
+<details class="chk"><summary>Check yourself: you move your bond money into AAA bonds only. Which risk falls and which stays?</summary><p>Credit risk falls. Interest rate risk stays, because all bond prices drop when rates rise.</p></details>
+</section>
+
+<section id="measuring" data-t="Measuring risk and beta">
+<h2>Measuring risk, and beta</h2>
+<p class="pg">Workbook 12.4–12.5, pages 237–239</p>
+<p>Risk is <mark>known uncertainty</mark>. When you know nothing about the cause, it is uncertainty. Once research explains the cause, it can be measured, and it is called risk. COVID began as an uncertainty and later became "COVID risk".</p>
+<div class="tw"><table><tr><th>Measure</th><th>What it tells you</th><th>Used for</th></tr>
+<tr><td>Standard deviation</td><td>How far returns spread around their average</td><td>Total risk</td></tr>
+<tr><td>Beta</td><td>How much a stock's return moves when the index moves</td><td>Systematic risk of equity</td></tr>
+<tr><td>Modified duration</td><td>How much a bond's price moves when rates change slightly</td><td>Interest rate risk</td></tr>
+<tr><td>Delta</td><td>How much an option's price moves when the underlying moves slightly</td><td>Market risk</td></tr>
+<tr><td>Value at Risk (VaR)</td><td>The maximum loss in a given period, at a given confidence level</td><td>Size of loss</td></tr></table></div>
+<h3>Standard deviation in four steps</h3>
+<p>Returns of 10%, 14% and 18%. Average is 14. Differences are −4, 0 and 4. Their squares add up to 32. Divide by <mark>n − 1</mark> (here 2) to get 16, and the square root is <b>4%</b>. In Excel, use STDEV.S.</p>
+<h3>Reading VaR</h3>
+<p>"VaR (1%) is 12%" means: with <mark>99% confidence</mark>, the loss will not exceed 12%. Equivalently, there is a 1% chance of losing more than 12%. Confidence level = 1 − significance level.</p>
+<div class="viz"><h4>VaR (1%) = 12%</h4><p>Illustrative curve of possible returns.</p><div id="w4" data-alt="Bell curve with the worst 1 percent of outcomes shaded beyond a 12 percent loss"></div></div>
+<h3>Beta</h3>
+<p>Think of beta as a multiplier on the market's move. Beta 1 moves with the market, below 1 moves less, above 1 moves more. With beta 1.2, a 15% market rise suggests 1.2 × 15 = 18% for the stock.</p>
+<div class="viz live"><h4>The same market move, three betas</h4>
+<label>Market move <input type="range" id="r5" min="-20" max="20" value="10"><output id="o5"></output></label><div id="w5" data-alt="Expected stock move for betas 0.6, 1.0 and 1.4"></div></div>
+<p>Beta feeds into CAPM, which gives the return you should <i>expect</i> for taking that much market risk:</p>
+<div class="f">Expected return = Risk-free rate + Beta × (Market return − Risk-free rate)</div>
+<p>The bracket is called the <b>market risk premium</b>. Value investors such as Seth Klarman criticise beta: it looks only at past prices and ignores the business itself and the price you pay.</p>
+<details class="chk"><summary>Check yourself: risk-free rate 6%, market return 14%, beta 1.5. Expected return?</summary><p>6 + 1.5 × (14 − 6) = 6 + 12 = 18%.</p></details>
+</section>
+
+<section id="valuation" data-t="Safety checks on value">
+<h2>Sensitivity analysis and margin of safety</h2>
+<p class="pg">Workbook 12.6–12.7, pages 239–240</p>
+<p>A valuation model is like any program: bad input gives bad output. So test the inputs.</p>
+<ul><li><b>Sensitivity analysis:</b> change <mark>one variable, keep all others constant</mark>, and see how the value moves. The discount rate in a DCF model is the usual example.</li><li><b>Scenario analysis:</b> work out the best case, the worst case and the most likely case.</li></ul>
+<p><b>Margin of safety</b> is the gap between what a share is worth and the lower price you pay. Benjamin Graham, the "father of value investing", made the term popular.</p>
+<div class="viz"><h4>Margin of safety</h4><p>Example: a share worth Rs 100 that you buy at Rs 70.</p><div id="w6" data-alt="Price 70 against intrinsic value 100, leaving a margin of 30"></div></div>
+<p>It gives room for error in your estimate, but it <mark>does not guarantee success</mark>. There is <mark>no universal standard</mark> for how wide it should be. Each investor decides.</p>
+</section>
+
+<section id="bondequity" data-t="Equity against bonds">
+<h2>Equity returns against bond returns</h2>
+<p class="pg">Workbook 12.8, page 240</p>
+<div class="tw"><table><tr><th></th><th>Bonds</th><th>Equity</th></tr>
+<tr><td>Main source of return</td><td>Coupon (interest)</td><td>Price appreciation</td></tr>
+<tr><td>Smaller source</td><td>Price gain when rates fall</td><td>Dividend</td></tr>
+<tr><td>Certainty</td><td>Coupon fixed in advance, sometimes backed by security</td><td>Neither dividend nor price gain is assured</td></tr>
+<tr><td>Main risk</td><td>Default</td><td>Company performance and the economy</td></tr>
+<tr><td>Risk and return</td><td>Lower</td><td>Higher</td></tr></table></div>
+<p>Buffett's rule: before investing, compare the two rates of return and put money in whichever is higher. In a crisis, interest rates are cut sharply and shares may become very cheap, so equity can win even on dividend yield.</p>
+</section>
+
+<section id="adjusted" data-t="Risk-adjusted returns">
+<h2>Risk-adjusted returns</h2>
+<p class="pg">Workbook 12.9, page 241</p>
+<p>Comparing raw returns is unfair, because the higher one may simply have taken more risk. These three measures adjust for that. For all three, <mark>higher is better</mark>.</p>
+<div class="tw"><table><tr><th>Measure</th><th>Formula</th><th>Risk used</th><th>Suits an investor who is</th></tr>
+<tr><td>Jensen's Alpha</td><td>Return − [Rf + Beta × (Rm − Rf)]</td><td>Beta</td><td>Checking if the fund beat CAPM</td></tr>
+<tr><td>Sharpe ratio</td><td>(Return − Rf) ÷ Standard deviation</td><td>Total risk</td><td><b>Not</b> well diversified</td></tr>
+<tr><td>Treynor ratio</td><td>(Return − Rf) ÷ Beta</td><td>Beta</td><td>Well diversified</td></tr></table></div>
+<p class="meta">Rf is the risk-free rate. Rm is the market return.</p>
+<p>The last column has a simple logic. If most of your money is in one place, you carry <i>all</i> of its risk, so divide by standard deviation. If you are diversified, the company-specific risk has cancelled out and only beta is left.</p>
+<h3>Worked example</h3><p>Risk-free rate 6%, market return 14%.</p>
+<div class="tw"><table><tr><th></th><th class="n">Fund A</th><th class="n">Fund B</th></tr>
+<tr><td>Return</td><td class="n">17%</td><td class="n">14%</td></tr><tr><td>Standard deviation</td><td class="n">20%</td><td class="n">10%</td></tr><tr><td>Beta</td><td class="n">1.2</td><td class="n">0.8</td></tr>
+<tr><td>Jensen's Alpha</td><td class="n">17 − (6 + 1.2 × 8) = 1.4%</td><td class="n"><b>14 − (6 + 0.8 × 8) = 1.6%</b></td></tr>
+<tr><td>Sharpe</td><td class="n">11 ÷ 20 = 0.55</td><td class="n"><b>8 ÷ 10 = 0.80</b></td></tr>
+<tr><td>Treynor</td><td class="n">11 ÷ 1.2 = 9.17</td><td class="n"><b>8 ÷ 0.8 = 10.00</b></td></tr></table></div>
+<p>Fund A earned more, but Fund B did the better job for the risk it took.</p>
+<details class="chk"><summary>Check yourself: which two measures use beta?</summary><p>Jensen's Alpha and Treynor. Sharpe uses <b>S</b>tandard deviation, and both start with S.</p></details>
+</section>
+
+<section id="biases" data-t="Behavioural biases">
+<h2>Behavioural biases</h2>
+<p class="pg">Workbook 12.10, pages 241–243</p>
+<p>Standard theory assumes people are rational. Behavioural finance studies why they are not. Exam questions usually describe a person and ask you to name the bias, so learn the clue.</p>
+<div class="tw"><table><tr><th>Bias</th><th>What happens</th><th>Clue in the question</th></tr>
+<tr><td>Loss aversion</td><td>Fear of loss leads to doing nothing</td><td>Pain of loss is <b>twice</b> the pleasure of gain; avoids equity; checks portfolio too often</td></tr>
+<tr><td>Confirmation</td><td>Looks only for facts that support a decision already made</td><td>First reason fails, so they find a new one. Also "my side bias"</td></tr>
+<tr><td>Ownership</td><td>Values something more because they own it</td><td>Would not buy it at today's price, but will not sell. Also "endowment effect"</td></tr>
+<tr><td>Gambler's fallacy</td><td>Sees a pattern in random events</td><td>"It fell five days, so it must rise tomorrow"</td></tr>
+<tr><td>Winner's curse</td><td>Overpays just to win</td><td>Auction or competitive bid</td></tr>
+<tr><td>Herd mentality</td><td>Follows what others are doing</td><td>Buys when the market is overheated; bubbles and crashes</td></tr>
+<tr><td>Anchoring</td><td>Stuck on the first or an old piece of information</td><td>Waits for the "right price" although the facts have changed</td></tr>
+<tr><td>Projection</td><td>Stretches the recent past far into the future</td><td>Ignores the distant past</td></tr></table></div>
+<div class="trap"><p><b>Common trap.</b> Holding on to a losing share appears under both loss aversion and anchoring. If the person is <b>afraid and inactive</b>, choose loss aversion. If they are <b>waiting for a particular old price</b>, choose anchoring.</p></div>
+</section>
+
+<section id="gurus" data-t="Market cycles and gurus">
+<h2>Market cycles and the gurus</h2>
+<p class="pg">Workbook 12.11, pages 243–245</p>
+<p>In a <b>bull market</b>, optimism pushes prices above intrinsic value, companies over-borrow, costs rise and a crash corrects it. In a <b>bear market</b>, pessimism pushes prices below intrinsic value, value buyers return, central banks cut rates and the next bull market begins.</p>
+<p><b>Mr. Market</b> is Benjamin Graham's story of a moody business partner who quotes you a price every day. The lesson: do not catch his emotions. <mark>Use his mispricing as an opportunity.</mark></p>
+<p>The quotes worth matching to names are on the <a href="#" data-go="rev">revision sheet</a>.</p>
+</section>
+
+<section id="liquidity" data-t="Liquidity ratios">
+<h2>Measuring the liquidity of shares</h2>
+<p class="pg">Workbook 12.12, page 245</p>
+<p>Liquidity means ease of buying and selling. It needs many buyers and many sellers. Two ratios, usually worked out over one year:</p>
+<div class="f">Stock turnover = Shares traded ÷ Free float shares outstanding</div>
+<div class="f">Traded value turnover = Value of shares traded ÷ Market capitalisation</div>
+<p><b>Free float</b> means shares held by <mark>non-promoters</mark>. The first ratio divides a number of shares by a number of shares, the second divides rupees by rupees.</p>
+<details class="chk"><summary>Check yourself: 10 crore shares, promoters hold 60%, and 2 crore shares were traded in the year. Stock turnover ratio?</summary><p>Free float is 40% of 10 crore = 4 crore. Ratio = 2 ÷ 4 = 0.5. Dividing by all 10 crore shares (0.2) is the usual mistake.</p></details>
+</section>
+<div class="noprint"><h2>Ready?</h2><p>Read the revision sheet once, then take the chapter test. Aim for 75% or more.</p><div class="acts"><button class="btn" data-go="rev">Revision sheet</button><button class="btn p" data-go="test">Go to the test</button></div></div>
+<!--/NOTES-->
+<!--REV-->
+<h1>Revision sheet</h1>
+<p class="meta">Five minutes, just before a test or on exam day.</p>
+<h2 style="margin-top:2rem">Formulas</h2>
+<div class="tw"><table>
+<tr><td>Holding period return</td><td>(Total returns − Total cost) ÷ Total cost</td></tr>
+<tr><td>Simple annualised return</td><td>Holding period return ÷ months held × 12</td></tr>
+<tr><td>CAGR</td><td>(End value ÷ Beginning value)<sup>1/n</sup> − 1</td></tr>
+<tr><td>Real return (approx.)</td><td>Interest rate − Inflation</td></tr>
+<tr><td>CAPM</td><td>Rf + Beta × (Rm − Rf)</td></tr>
+<tr><td>Jensen's Alpha</td><td>Portfolio return − CAPM return</td></tr>
+<tr><td>Sharpe ratio</td><td>(Return − Rf) ÷ Standard deviation</td></tr>
+<tr><td>Treynor ratio</td><td>(Return − Rf) ÷ Beta</td></tr>
+<tr><td>Standard deviation (sample)</td><td>√[ sum of (return − average)² ÷ (n − 1) ]</td></tr>
+<tr><td>VaR confidence</td><td>1 − significance level</td></tr>
+<tr><td>Stock turnover ratio</td><td>Shares traded ÷ Free float shares</td></tr>
+<tr><td>Traded value turnover ratio</td><td>Value traded ÷ Market capitalisation</td></tr></table></div>
+<h2 style="margin-top:2.4rem">Easily confused</h2>
+<div class="tw"><table>
+<tr><td>CAGR or XIRR</td><td>One start and one end value: CAGR. Cash flows on several dates: XIRR</td></tr>
+<tr><td>Sharpe or Treynor</td><td>Sharpe: standard deviation, undiversified investor. Treynor: beta, diversified investor</td></tr>
+<tr><td>Call or reinvestment risk</td><td>Call: the bond is repaid early. Reinvestment: coupons earn less when put back to work. Both rise when rates fall</td></tr>
+<tr><td>Sensitivity or scenario</td><td>Sensitivity: one variable changes. Scenario: best, worst and most likely case</td></tr>
+<tr><td>Political or country risk</td><td>Political: government action. Country: wider social, economic, political and cultural factors</td></tr>
+<tr><td>Beta, duration or delta</td><td>Beta: share against index. Modified duration: bond against interest rate. Delta: option against underlying</td></tr></table></div>
+<h2 style="margin-top:2.4rem">Memory hooks</h2>
+<ul><li><b>REMII</b>, systematic: Reinvestment, Exchange rate, Market, Inflation, Interest rate</li><li><b>CBL</b>, unsystematic: Credit, Business, Liquidity</li><li>Rates fall: bond price up, call risk up, reinvestment risk up</li><li>Jensen, Sharpe, Treynor: higher is better for all three</li></ul>
+<h2 style="margin-top:2.4rem">Who said it</h2>
+<div class="tw"><table>
+<tr><td>Benjamin Graham</td><td>The market is a voting machine in the short run and a weighing machine in the long run. Also Mr. Market, margin of safety, and the book "The Intelligent Investor"</td></tr>
+<tr><td>Warren Buffett</td><td>Rule 1: never lose money. Rule 2: never forget rule 1</td></tr>
+<tr><td>John Templeton</td><td>Invest at the point of maximum pessimism</td></tr>
+<tr><td>Peter Lynch</td><td>Choose a business that any idiot can run</td></tr>
+<tr><td>Walter Schloss</td><td>No good value available? Keep the money in cash</td></tr>
+<tr><td>Charlie Munger</td><td>A good investor makes a better business manager, and the reverse</td></tr>
+<tr><td>David Dreman</td><td>Psychology is probably the most important market factor, and the least understood</td></tr>
+<tr><td>John Maynard Keynes</td><td>For reputation, failing with the crowd is safer than succeeding against it</td></tr></table></div>
+<div class="acts noprint"><button class="btn p" data-go="test">Go to the test</button></div>
+<!--/REV-->

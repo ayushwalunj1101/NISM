@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en" data-default="{{MODE}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NISM Series XV: Progress tracker</title>
+<style>
+{{STYLE}}
+/* tracker */
+.pw{max-width:900px;margin:auto}
+.pw section{border-top:1px solid var(--ink);padding-top:1.3rem;margin-bottom:2.8rem}
+.pw h2{margin-bottom:.35rem}.pw section>.meta{margin-bottom:1.1rem;max-width:42rem}
+.lead{font-size:1.2rem;line-height:1.45;max-width:40rem;margin:.9rem 0 0}
+.figs{display:grid;grid-template-columns:repeat(4,1fr);border-top:3px solid var(--ink);border-bottom:1px solid var(--ink);margin:1.7rem 0 2.8rem}
+.figs div{padding:.9rem 1rem .85rem 0}.figs div+div{border-left:1px solid var(--line);padding-left:1rem}
+.figs b{display:block;font:560 2.5rem/1.05 var(--body);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.figs span{display:block;font:500 .88rem/1.3 var(--ui);color:var(--soft);margin-top:.3rem}
+.strip{display:flex;gap:2px;align-items:flex-end;margin:1.1rem 0 .7rem}
+.strip div{min-width:0;font:650 .74rem/1 var(--ui);color:var(--soft);text-align:center}
+.strip u{display:block;height:2.7rem;border:1px solid var(--ink);position:relative;margin-top:.3rem;text-decoration:none}
+.strip i{position:absolute;inset:0 auto 0 0;background:var(--accent)}
+.sum{font-family:var(--ui);font-size:.98rem}
+.cr{display:grid;grid-template-columns:2.1rem minmax(0,1fr) 4.4rem 7.4rem 6.2rem 5rem;gap:.15rem .7rem;align-items:center;border-bottom:1px solid var(--line);padding:.55rem 0;font-family:var(--ui)}
+.cr.hd{font:650 .84rem/1.25 var(--ui);border-bottom:1.5px solid var(--ink);padding:.35rem 0;align-items:end}
+.no{font:560 1.4rem/1 var(--body);font-variant-numeric:tabular-nums}
+.nm b{display:block;font:650 1rem/1.3 var(--ui)}.nm b a{color:inherit;text-decoration-color:var(--line);text-underline-offset:3px}.nm b a:hover{text-decoration-color:var(--warm)}
+.sub{display:block;font:500 .85rem/1.45 var(--ui);color:var(--soft)}
+.tag{font-weight:700}.tag.g{color:var(--good)}.tag.w{color:var(--warm)}
+.step{border:0;background:none;padding:.5rem .1rem;display:inline-flex;align-items:center;gap:.45rem;font:500 .92rem/1.1 var(--ui);color:var(--ink);font-variant-numeric:tabular-nums;text-align:left;justify-self:start}
+.step i{flex:none;width:1.12rem;height:1.12rem;border:1.5px solid var(--ink);display:grid;place-items:center}
+.step[aria-checked=true] i{background:var(--ink)}
+.step[aria-checked=true] i::after{content:'';width:.3rem;height:.58rem;border:solid var(--bg);border-width:0 2px 2px 0;transform:translateY(-1px) rotate(45deg)}
+.step.auto{cursor:default}.step:not(.auto):hover i{border-color:var(--warm)}
+.step em{display:none;font-style:normal;color:var(--soft);font-size:.78rem}
+.pr{display:grid;grid-template-columns:6.6rem minmax(0,1fr) 12.5rem 3.4rem;gap:.2rem 1rem;align-items:baseline;border-bottom:1px solid var(--line);padding:.62rem 0;font:500 .95rem/1.4 var(--ui)}
+.pr.now{box-shadow:inset 3px 0 0 var(--warm);padding-left:.8rem;padding-right:.6rem;background:var(--wash)}
+.pr.fut .pd,.pr.fut .pc{color:var(--soft)}
+.pd{font-weight:650;font-variant-numeric:tabular-nums}
+.pc s{color:var(--soft)}
+.hb{display:block;height:6px;background:var(--wash);margin-bottom:.3rem}.hb i{display:block;height:100%;background:var(--accent)}.pr.now .hb{background:var(--line)}
+.ph{font-size:.86rem;color:var(--soft)}
+.ps{font-weight:700;font-size:.86rem;text-align:right}
+.lk{border:0;background:none;padding:0;font:inherit;color:var(--accent);text-decoration:underline;cursor:pointer}
+.ph input,#exam{font:inherit;padding:.25rem .35rem;border:1px solid var(--ink);background:var(--surface);color:var(--ink);border-radius:0}.ph input{width:4.6rem}
+.tb small{display:block;color:var(--soft);font-size:.82rem}.tb.nb div{visibility:hidden}
+.set{display:flex;flex-wrap:wrap;gap:.7rem 1.2rem;align-items:center;font-family:var(--ui)}.set label{display:flex;gap:.5rem;align-items:center}.set .btn{font-size:.95rem}
+#msg{font-family:var(--ui);font-weight:650;min-height:1.4em;margin:.8rem 0 0}
+@media(max-width:700px){
+ .figs{grid-template-columns:1fr 1fr}.figs div:nth-child(3){border-left:0;padding-left:0}.figs div:nth-child(n+3){border-top:1px solid var(--line)}.figs b{font-size:1.8rem;white-space:nowrap}
+ .cr{grid-template-columns:2.1rem repeat(4,minmax(0,1fr))}.cr.hd{display:none}.nm{grid-column:2/-1}.cr .step[data-k=read]{grid-column:2}
+ .step{flex-direction:column;align-items:flex-start;align-self:start;gap:.25rem}.step em{display:block}
+ .pr{grid-template-columns:1fr auto}.pd{order:1}.ps{order:2}.pc{order:3;grid-column:1/-1}.ph{order:4;grid-column:1/-1}
+ .strip u{height:2.2rem}.lead{font-size:1.08rem}
+}
+@media(max-width:560px){.top .ui{display:flex;flex:1;min-width:0;overflow-x:auto}.top a.tab{white-space:nowrap;font-size:.84rem;margin:0 .7rem 0 0;padding:.35rem 0 .4rem}.top #theme{font-size:.84rem;margin-right:0}}
+</style>
+</head>
+<body>
+<header class="top"><div>
+<strong>NISM Series XV: Progress</strong>
+<div class="ui"><a class="tab" href="#chapters">Chapters</a><a class="tab" href="#plan">Daily plan</a><a class="tab" href="#weak">Weak topics</a><a class="tab" href="#tests">Tests</a></div>
+<button class="tab" id="theme">Dark</button>
+</div></header>
+<main class="wrap"><div class="pw">
+<h1>Progress</h1>
+<p class="meta">NISM Series XV, Research Analyst. Target: syllabus finished by 31 December 2026, at about 4 hours a day.</p>
+<p class="lead" id="lead"></p>
+<div class="figs" id="figs"></div>
+
+<section id="marks">
+<h2>Where your 100 marks stand</h2>
+<p class="meta">Each box is one chapter, in order from 1 to 15. A wider box carries more marks in the exam. The filled part is your best chapter-test score.</p>
+<div class="strip" id="strip"></div>
+<p class="sum" id="sum"></p>
+</section>
+
+<section id="chapters">
+<h2>Chapters</h2>
+<p class="meta">Tick <b>Read</b> and <b>Revised</b> yourself. <b>Questions tried</b> ticks itself once you have tried three quarters of the chapter's theory questions, and <b>Test</b> ticks itself when you score 75% or more in a chapter test. A chapter is finished when the first three are ticked.</p>
+<div id="chs"></div>
+</section>
+
+<section id="plan">
+<h2>Daily plan</h2>
+<p class="meta">The bar is your study time against the 4-hour goal. Time is counted while a chapter page is open and you are using it. If you studied from the workbook or on paper, press <b>edit</b> and type the hours for that day.</p>
+<div id="days"></div>
+<p class="sum" id="tot" style="margin-top:1rem"></p>
+</section>
+
+<section id="weak">
+<h2>Weak topics</h2>
+<p class="meta">Topics where you have mistakes waiting to be retried, or where fewer than 7 in 10 answers were right. The bar is the share of answers you got right.</p>
+<div id="wk"></div>
+</section>
+
+<section id="tests">
+<h2>Chapter tests taken</h2>
+<div id="hist"></div>
+</section>
+
+<section id="backup">
+<h2>Backup and settings</h2>
+<p class="meta">Your progress is stored in this browser, on this device, and nobody else can see it. Use the same browser every time. Clearing the browser's site data erases it, so save a backup file now and then.</p>
+<div class="set">
+<button class="btn" id="exp">Save a backup file</button>
+<label class="btn" style="cursor:pointer">Load a backup file<input type="file" id="imp" accept=".json,application/json" hidden></label>
+<label>Exam date, if booked <input type="date" id="exam"></label>
+</div>
+<p id="msg" role="status"></p>
+</section>
+</div></main>
+<script>
+// name and marks of each chapter, from the workbook's weightage table
+const CHS=[[1,'Introduction to Research Analyst Profession',1],[2,'Introduction to Securities Market',2],[3,'Terminology in Equity and Debt Markets',2],[4,'Fundamentals of Research',5],[5,'Economic Analysis',5],[6,'Industry Analysis',8],[7,'Company Analysis: Business and Governance',6],[8,'Company Analysis: Financial Analysis',12],[9,'Corporate Actions',5],[10,'Valuation Principles',12],[11,'Fundamental Analysis of Commodities',5],[12,'Fundamentals of Risk and Return',7],[13,'Qualities of a Good Research Report',5],[14,'Legal and Regulatory Environment',10],[15,'Technical Analysis',15]];
+// the study plan: date, chapters for that day, extra work
+const PLAN=[['2026-12-17',[12]],['2026-12-18',[1,2]],['2026-12-19',[3,4]],['2026-12-20',[5,13]],['2026-12-21',[6]],['2026-12-22',[7,9]],['2026-12-23',[8]],['2026-12-24',[8]],['2026-12-25',[10]],['2026-12-26',[10]],['2026-12-27',[11],'retry all saved mistakes'],['2026-12-28',[14]],['2026-12-29',[14]],['2026-12-30',[15]],['2026-12-31',[15]]];
+const TARGET='2026-12-31',GOAL=4;
+// chapters whose notes exist: written by build_tracker.py
+const BUILT={{BUILT}};
+
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const LS=(k,d)=>{try{return JSON.parse(localStorage.getItem('nism15-'+k))??d}catch{return d}};
+const put=(k,v)=>{try{localStorage.setItem('nism15-'+k,JSON.stringify(v))}catch{}};
+const me=()=>({read:{},prac:{},test:{},rev:{},hrs:{},exam:'',...LS('track',{})});
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const dt=s=>new Date(s+'T00:00');
+const fmt=(s,o={day:'numeric',month:'short'})=>dt(s).toLocaleDateString('en-IN',o);
+const dur=h=>{const m=Math.round(h*60);return m<60?m+' min':Math.floor(m/60)+' h'+(m%60?' '+m%60+' min':'')};
+const list=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a.at(-1);
+const num=n=>(Math.round(n*10)/10).toLocaleString('en-IN');
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const DUE={};PLAN.forEach(([d,c])=>c.forEach(n=>DUE[n]=d));
+
+// theme, shared with the chapter pages
+let th=null;try{th=localStorage.getItem('nism15-theme{{KEY}}')}catch{}
+th=th||document.documentElement.dataset.default||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');
+const setTh=t=>{th=t;document.documentElement.dataset.theme=t;$('#theme').textContent=t=='dark'?'Light':'Dark';try{localStorage.setItem('nism15-theme{{KEY}}',t)}catch{}};setTh(th);
+$('#theme').onclick=()=>setTh(th=='dark'?'light':'dark');
+
+// everything known about one chapter
+function stat([n,nm,w],M){const id='ch'+n,b=BUILT[n],hist=LS(id+'hist',[]),al=LS(id+'all',null),tried=new Set(Object.keys(LS(id+'seen',{})).filter(k=>k[0]=='b'));
+ if(al&&al.qs)al.qs.forEach((q,i)=>{if(al.a[i]!=null&&String(q.id)[0]=='b')tried.add(q.id)});
+ const best=hist.length?Math.max(...hist.map(h=>h.p)):null,pa=!!b&&tried.size>=.75*b.bank,ta=best!=null&&best>=75;
+ const s={n,name:b?b.name:nm,w,b,hist,al,tried:tried.size,best,read:!!M.read[n],pa,prac:pa||!!M.prac[n],ta,test:ta||!!M.test[n],rev:!!M.rev[n],miss:LS(id+'miss',[]),due:DUE[n]};
+ s.steps=s.read+s.prac+s.test;s.done=s.steps==3;return s}
+
+function render(){
+ const ae=document.activeElement;if(ae&&ae.matches&&ae.matches('.pw input'))return;
+ const M=me(),S=CHS.map(c=>stat(c,M)),today=iso(new Date()),days=LS('days',{}),hrs=d=>M.hrs[d]??((days[d]?.s||0)/3600),C=n=>S[n-1];
+ // lead sentence
+ const tp=PLAN.find(p=>p[0]==today),behind=S.filter(s=>s.due<today&&!s.done),fin=S.filter(s=>s.done).length;
+ let lead=fmt(today,{weekday:'long',day:'numeric',month:'long'})+'. ';
+ if(fin==15)lead+='Every chapter is finished. Move on to full mock tests.';
+ else{if(tp)lead+=`On today's plan: ${list(tp[1].map(n=>'Chapter '+n))}${tp[2]?', and '+tp[2]:''}. `;
+  else if(today>TARGET)lead+='The 31 December target date has passed. ';
+  lead+=behind.length?`Still open from earlier days: ${behind.length>1?'Chapters':'Chapter'} ${list(behind.map(s=>s.n))}.`:today>=PLAN[0][0]?'Nothing is pending from earlier days.':''}
+ if(M.exam){const k=Math.round((dt(M.exam)-dt(today))/864e5);lead+=k>0?` Your exam is in ${k} ${k==1?'day':'days'}, on ${fmt(M.exam,{day:'numeric',month:'long'})}.`:k==0?' Your exam is today.':''}
+ $('#lead').textContent=lead;
+ // four figures
+ const cov=S.reduce((a,s)=>a+s.w*s.steps/3,0),left=Math.max(0,Math.round((dt(TARGET)-dt(today))/864e5));
+ $('#figs').innerHTML=`<div><b>${Math.round(cov)}%</b><span>of the syllabus covered, counted by marks</span></div><div><b>${fin} of 15</b><span>chapters finished</span></div><div><b>${left}</b><span>${left==1?'day':'days'} left to 31 December</span></div><div><b>${dur(hrs(today))}</b><span>studied today, out of ${GOAL} hours</span></div>`;
+ // the 100 marks
+ let inHand=0,tested=0;S.forEach(s=>{if(s.best!=null){inHand+=s.w*s.best/100;tested+=s.w}});
+ $('#strip').innerHTML=S.map(s=>`<div style="flex:${s.w} 1 0" title="Chapter ${s.n}: ${esc(s.name)}. ${s.w} ${s.w==1?'mark':'marks'}. ${s.best==null?'Not tested yet.':'Best test '+Math.round(s.best)+'%.'}">${s.w>=5?s.n:'&nbsp;'}<u><i style="width:${s.best??0}%"></i></u></div>`).join('');
+ $('#sum').innerHTML=tested?`On your best scores you hold about <b>${num(inHand)}</b> of the <b>${tested}</b> ${tested==1?'mark':'marks'} you have tested so far. <b>${100-tested}</b> marks are not tested yet. The pass mark is 60. This is a rough guide, since a chapter test is not the same as the real paper.`:'No chapter test taken yet. All 100 marks are still open. The pass mark is 60.';
+ // chapters
+ const step=(s,k,on,auto,l,txt)=>`<button class="step${auto?' auto':''}" role="checkbox" aria-checked="${on}" aria-label="${l}, chapter ${s.n}" data-k="${k}" data-n="${s.n}" title="${auto?'Ticked by itself from your results':on?'Click to untick':'Click to tick it yourself'}"><i></i><em>${l}</em>${txt?`<span>${txt}</span>`:''}</button>`;
+ $('#chs').innerHTML=`<div class="cr hd"><span>No.</span><span>Chapter</span><span>Read</span><span>Questions tried</span><span>Best test</span><span>Revised</span></div>`+S.map(s=>{const f=s.b?encodeURI(s.b.file):'';
+  const tag=s.done?'<span class="tag g">Finished</span>':s.due<today?'<span class="tag w">Behind plan</span>':s.steps?'<span class="tag">In progress</span>':'';
+  return`<div class="cr"><span class="no">${s.n}</span><div class="nm"><b>${f?`<a href="${f}">${esc(s.name)}</a>`:esc(s.name)}</b><span class="sub">${s.w} ${s.w==1?'mark':'marks'} · planned for ${fmt(s.due)}${f?` · <a href="${f}">Notes</a> · <a href="${f}#test">Tests</a>`:' · notes not made yet'}${s.miss.length?` · ${s.miss.length} ${s.miss.length==1?'mistake':'mistakes'} to retry`:''}${tag?' · '+tag:''}</span></div>
+  ${step(s,'read',s.read,false,'Read')}${step(s,'prac',s.prac,s.pa,'Tried',s.b?`${Math.min(s.tried,s.b.bank)}/${s.b.bank}`:'')}${step(s,'test',s.test,s.ta,'Test',s.best!=null?Math.round(s.best)+'%':'')}${step(s,'rev',s.rev,false,'Revised')}</div>`}).join('');
+ // daily plan
+ $('#days').innerHTML=PLAN.map(([d,c,x])=>{const h=hrs(d),q=days[d]?.q||0,ok=c.every(n=>C(n).done),st=d==today?'Today':ok?'Done':d<today?'Open':'';
+  return`<div class="pr${d==today?' now':d>today?' fut':''}"><span class="pd">${fmt(d,{weekday:'short',day:'numeric',month:'short'})}</span><span class="pc">${c.map(n=>C(n).done?`<s>Ch ${n} ${esc(C(n).name)}</s>`:`Ch ${n} ${esc(C(n).name)}`).join('; ')}${x?'; '+x:''}</span>
+  <span class="ph" data-d="${d}">${d<=today?`<span class="hb"><i style="width:${Math.min(100,h/GOAL*100)}%"></i></span>${h?dur(h):'No time logged'}${q?` · ${q} questions`:''} · <button class="lk" data-ed="${d}" aria-label="Edit hours for ${fmt(d)}">edit</button>`:''}</span><span class="ps">${st}</span></div>`}).join('')
+  +`<div class="pr fut"><span class="pd">January</span><span class="pc">Full 100-question mock tests, and the weak topics they show</span><span class="ph"></span><span class="ps"></span></div>`;
+ const all=new Set([...Object.keys(days),...Object.keys(M.hrs)]),sumH=[...all].reduce((a,d)=>a+hrs(d),0),tq=Object.values(days).reduce((a,d)=>a+(d.q||0),0),tr=Object.values(days).reduce((a,d)=>a+(d.r||0),0),nd=[...all].filter(d=>hrs(d)>0).length;
+ $('#tot').innerHTML=sumH||tq?`In all: <b>${dur(sumH)}</b> over ${nd} ${nd==1?'day':'days'}${tq?`, and <b>${tq}</b> questions answered with <b>${Math.round(tr/tq*100)}%</b> right`:''}.`:'';
+ // weak topics
+ const W=[];S.forEach(s=>{if(!s.b)return;const acc={},ms={};Object.entries(LS('ch'+s.n+'topic',{})).forEach(([k,x])=>acc[k]=[...x]);
+  if(s.al&&s.al.qs)s.al.qs.forEach((q,i)=>{const a=s.al.a[i];if(a==null)return;const x=acc[q.t]??=[0,0];x[1]++;if(q.o[a]&&q.o[a].ok)x[0]++});
+  s.miss.forEach(q=>ms[q.t]=(ms[q.t]||0)+1);
+  Object.entries(s.b.topics).forEach(([k,[label,hash]])=>{const x=acc[k]||[0,0],m=ms[k]||0;if(m||(x[1]>=4&&x[0]/x[1]<.7))W.push({s,label,hash,x,m,p:x[1]?x[0]/x[1]:1})})});
+ W.sort((a,b)=>b.m-a.m||a.p-b.p);
+ $('#wk').innerHTML=W.length?W.slice(0,10).map(t=>`<div class="tb${t.x[1]?'':' nb'}"><span>${esc(t.label)}<small>Chapter ${t.s.n}${t.m?` · ${t.m} to retry`:''}</small></span><div><i style="width:${t.p*100}%"></i></div><span>${t.x[1]?t.x[0]+'/'+t.x[1]:''}</span><a href="${encodeURI(t.s.b.file)}${t.hash}">Re-read</a></div>`).join(''):'<p>Nothing here yet. Topics show up after you answer a few questions in them.</p>';
+ // tests
+ const H=S.flatMap(s=>s.hist.map(h=>({...h,s}))).sort((a,b)=>b.d-a.d);
+ $('#hist').innerHTML=H.length?H.slice(0,12).map(h=>`<div class="tb"><span>Chapter ${h.s.n}<small>${new Date(h.d).toLocaleDateString('en-IN',{day:'numeric',month:'short'})}, ${new Date(h.d).toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit'})}</small></span><div><i style="width:${h.p}%"></i></div><span>${Math.round(h.p)}%</span><span>${h.m}/${h.n}</span></div>`).join(''):'<p>No chapter test taken yet. Open a chapter, go to Test, and start the chapter test.</p>';
+ $('#exam').value=M.exam||'';
+}
+
+document.addEventListener('click',e=>{
+ const b=e.target.closest('.step');
+ if(b&&!b.classList.contains('auto')){const M=me(),k=b.dataset.k,n=b.dataset.n;if(M[k][n])delete M[k][n];else M[k][n]=1;put('track',M);render();const f=$(`.step[data-k="${k}"][data-n="${n}"]`);if(f)f.focus();return}
+ const ed=e.target.closest('[data-ed]');
+ if(ed){const d=ed.dataset.ed,M=me(),c=ed.closest('.ph');c.innerHTML=`<input type="number" min="0" max="24" step="0.25" value="${M.hrs[d]??''}" aria-label="Hours studied on ${fmt(d)}"> hours. Press Enter to save. Leave it empty to go back to the counted time.`;c.querySelector('input').focus()}
+});
+document.addEventListener('change',e=>{const c=e.target.closest('.ph');
+ if(c){const M=me(),v=parseFloat(e.target.value);if(v>=0&&v<=24)M.hrs[c.dataset.d]=v;else delete M.hrs[c.dataset.d];put('track',M)}
+ if(e.target.id=='exam'){const M=me();M.exam=e.target.value;put('track',M)}});
+document.addEventListener('keydown',e=>{if(e.key=='Enter'&&e.target.matches('.ph input'))e.target.blur()});
+document.addEventListener('focusout',e=>{if(e.target.matches&&e.target.matches('.pw input'))setTimeout(render,0)});
+const say=t=>$('#msg').textContent=t;
+$('#exp').onclick=()=>{const o={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k.startsWith('nism15-'))o[k]=localStorage.getItem(k)}
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(o)],{type:'application/json'}));a.download='NISM XV progress '+iso(new Date())+'.json';a.click();say('Backup saved to your Downloads folder.')};
+$('#imp').onchange=async e=>{const f=e.target.files[0];e.target.blur();if(!f)return;
+ try{const o=JSON.parse(await f.text()),ks=Object.keys(o).filter(k=>k.startsWith('nism15-')&&typeof o[k]=='string');if(!ks.length)throw 0;
+  if(confirm('Replace the progress saved in this browser with the progress in this backup file?')){ks.forEach(k=>localStorage.setItem(k,o[k]));say('Backup loaded.')}}
+ catch{say('That file is not a progress backup.')}
+ e.target.value='';render()};
+addEventListener('storage',render);addEventListener('focus',render);document.addEventListener('visibilitychange',()=>document.hidden||render());
+setInterval(render,6e4);render();
+</script>
+</body></html>

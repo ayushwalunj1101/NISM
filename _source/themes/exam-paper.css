@@ -1,0 +1,16 @@
+/* fonts: Newsreader=newsreader Franklin=franklin */
+:root{--body:Newsreader,Georgia,serif;--ui:Franklin,"Segoe UI",sans-serif;--head:var(--body);--bg:#fff;--surface:#fff;--ink:#14161c;--soft:#555b69;--line:#c9cdd6;--wash:#f1f3f7;--accent:#2a4cae;--on-accent:#fff;--warm:#c2321f}
+:root[data-theme=dark]{--bg:#14161c;--surface:#1b1e26;--ink:#e9ebf0;--soft:#a3a9b8;--line:#343945;--wash:#232733;--accent:#6f8fe8;--on-accent:#0d1224;--warm:#e06a5a}
+body{font-size:18.5px;line-height:1.56}
+.top{border-bottom:2px solid var(--ink)}.top>div{padding:.3rem 1.1rem 0}.top strong{font-size:.86rem;padding-bottom:.3rem}
+.tab{font-size:.82rem;border-radius:0;padding:.42rem .2rem .48rem;margin:0 .45rem;border-bottom:3px solid transparent}.tab:hover{background:none;color:var(--ink)}.tab[aria-selected=true]{background:none;color:var(--ink);border-color:var(--warm)}
+h1{font-weight:560;letter-spacing:-.03em;font-size:clamp(2.5rem,6vw,4rem)}h2{font-weight:600;font-size:1.95rem;letter-spacing:-.02em}h3{font-family:var(--ui);font-size:1rem}
+#body section{border-top:1px solid var(--ink);padding-top:1.3rem;margin-bottom:2.8rem}
+mark{background:none;padding:0;border-radius:0;font-weight:600;text-decoration:underline;text-decoration-color:var(--warm);text-decoration-thickness:2px;text-underline-offset:3px}
+th{color:var(--ink);border-bottom:1.5px solid var(--ink)}
+.f{background:none;border-radius:0;border:solid var(--ink);border-width:1px 0;text-align:center;font-family:var(--body);font-size:1.18rem;font-weight:500}
+.viz,.map,.btn,.opt,select,.case,details.chk,.pal button{border-radius:0}.viz{border:0;border-top:3px solid var(--ink);padding:.8rem 0 .4rem}.map{border-width:1px 0}.map a:first-child{padding-left:0}
+details.chk{border:1px solid var(--line)}.toc a{border:0;padding-left:0}.toc a.on{text-decoration:underline;text-decoration-color:var(--warm);text-decoration-thickness:2px;text-underline-offset:4px}
+.q{font-size:1.25rem}
+@media(max-width:860px){.map a:first-child{padding-left:1rem}}
+@media print{#body section{margin-bottom:.8rem;padding-top:.6rem}.viz{padding:.5rem 0 0}}

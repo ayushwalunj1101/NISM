@@ -1,0 +1,13 @@
+/* fonts: Baloo=baloo Figtree=figtree */
+:root{--body:Figtree,"Segoe UI",sans-serif;--ui:Figtree,"Segoe UI",sans-serif;--head:Baloo,"Segoe UI",sans-serif;--bg:#e4eefc;--surface:#fff;--ink:#15213f;--soft:#53607f;--line:#cfdbee;--wash:#eef4fd;--accent:#2a4fe0;--on-accent:#fff;--warm:#cf4a1d;--mark:#ffe169}
+:root[data-theme=dark]{--bg:#0f1630;--surface:#182145;--ink:#e8edfb;--soft:#a3afd2;--line:#2c3867;--wash:#202b56;--accent:#6a86ff;--on-accent:#0b1026;--warm:#e0703f;--mark:#6a5410}
+body{font-size:17px;line-height:1.6}
+.top{background:#2a4fe0;border:0}.top>div{padding:.42rem 1.1rem}.top strong{font-size:.9rem;color:#fff}.tab{font-size:.84rem;padding:.34rem .8rem;border-radius:99px;color:#fff}.tab:hover{background:#4366ea}.tab[aria-selected=true]{background:#fff;color:#1c38ab}
+.top :focus-visible{outline-color:#ffe169}
+h1{font-weight:750;letter-spacing:-.02em;font-size:clamp(2.4rem,6vw,3.7rem);line-height:1}h2{font-weight:720;font-size:1.8rem;letter-spacing:-.01em}h3{font-size:1.22rem}
+#body section,#rev>div{background:var(--surface);border-radius:22px;padding:1.8rem 2rem;margin-bottom:1.4rem}#rev>div{margin-bottom:0}
+.cols{grid-template-columns:185px minmax(0,760px);gap:2.4rem}.toc a{border:0;border-radius:99px;padding:.36rem .8rem}.toc a.on{background:var(--surface);color:var(--accent)}
+.viz{background:var(--wash);border:0;border-radius:16px}.f{border-radius:14px}.map{border:0;border-radius:22px;margin-bottom:1.4rem}.btn{border-radius:99px;padding:.55rem 1.2rem}.opt{border-radius:16px}.case{border-radius:18px;background:var(--surface)}
+details.chk{border:0;background:var(--wash);border-radius:16px}.pal button{border-radius:99px}.modes{border:0}.mode{background:var(--surface);border:0;border-radius:20px;padding:1.1rem 1.4rem;margin-bottom:.7rem}.tb div{background:var(--line)}
+.trap{border:0;border-left:0;background:none;padding:0}.q{font-size:1.18rem;font-weight:600}
+@media(max-width:560px){#body section,#rev>div{padding:1.3rem 1.1rem;border-radius:18px}.wrap{padding-left:.7rem;padding-right:.7rem}}

@@ -1,0 +1,11 @@
+/* fonts: Jet=jetbrains Plex=plex | default: dark */
+:root{--body:Plex,"Segoe UI",sans-serif;--ui:Plex,"Segoe UI",sans-serif;--head:Jet,Consolas,monospace;--bg:#f7f8fb;--surface:#fff;--ink:#1d2433;--soft:#59647a;--line:#d6dbe6;--wash:#ebeef5;--accent:#006fa6;--on-accent:#fff;--warm:#b8591a;--mark:#fff0b8}
+:root[data-theme=dark]{--bg:#1a1f2b;--surface:#212736;--ink:#dde3ee;--soft:#93a0b8;--line:#323a4d;--wash:#283044;--accent:#1aa5c2;--on-accent:#0c1419;--warm:#d67f3c;--mark:#45401f}
+body{font-size:16.5px;line-height:1.65}
+.top{background:var(--wash)}.top>div{padding:0 1.1rem;gap:0}.top strong{font:600 .84rem var(--head)}
+.tab{font:500 .8rem var(--head);border-radius:0;padding:.68rem .9rem;border-top:2px solid transparent}.tab:hover{background:var(--surface)}.tab[aria-selected=true]{background:var(--bg);color:var(--ink);border-color:var(--accent)}
+h1{font-size:clamp(1.8rem,4.4vw,2.6rem);font-weight:700;letter-spacing:-.045em}h2{font-size:1.36rem;font-weight:700;letter-spacing:-.03em}h2::before{content:"## ";color:var(--soft);font-weight:400}h3{font-size:.98rem;letter-spacing:-.02em}
+.toc a{font-size:.86rem}.f{font-family:var(--head);font-size:.92rem;font-weight:500;border:1px solid var(--line);border-radius:5px}
+[data-theme=dark] mark{color:#f4dc8e}.viz,.map,.btn,.opt,select,.case,details.chk,.pal button{border-radius:5px}.q{font-size:1.1rem}.score{font-family:var(--head)}
+.flow b,.viz output,#clk,#tally{font-family:var(--head)}.opt i{font-family:var(--head)}
+@media(max-width:560px){.tab,.tab[aria-selected=true]{border-top:0}.tab{border-bottom:2px solid transparent}}
