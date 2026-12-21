@@ -1,0 +1,278 @@
+<!--NAME-->Industry Analysis<!--/NAME-->
+<!--NOTES-->
+<style>
+.ff{display:grid;grid-template-columns:1fr 1.1fr 1fr;gap:6px;text-align:center;font-weight:650;line-height:1.3;margin:.5rem 0 .2rem}.ff div{background:var(--wash);padding:.7rem .4rem}.ff span{display:block;font-weight:400;color:var(--soft);font-size:.86em}
+.ff .s,.ff .b{grid-column:2}.ff .n{grid-column:1;grid-row:2}.ff .c{grid-column:2;grid-row:2;background:var(--accent);color:var(--on-accent)}.ff .c span{color:inherit}.ff .u{grid-column:3;grid-row:2}.ff .b{grid-row:3}
+.bcg{display:grid;grid-template-columns:5.4rem 1fr 1fr;gap:6px;line-height:1.35;margin:.5rem 0 .2rem}.bcg>div{background:var(--wash);padding:.65rem .7rem}.bcg>div b{display:block;font-size:1.05em}.bcg>div span{color:var(--soft);font-size:.9em}.bcg>i{font-style:normal;font-weight:650;font-size:.86em;align-self:center}.bcg>i span{display:block;font-weight:400;color:var(--soft)}.bcg>i.h{text-align:center;align-self:end}
+@media(max-width:560px){.bcg{grid-template-columns:4.1rem 1fr 1fr}.bcg>div{padding:.5rem}.ff div{padding:.55rem .2rem;font-size:.92em}}
+@media print{.two,.trap,.flow,.ff,.bcg{break-inside:avoid}.viz{margin:.5rem 0}table{font-size:8.3pt}td,th{padding-top:.2rem;padding-bottom:.2rem}body{font-size:8.8pt}details.chk{margin-top:.45rem;padding:.3rem .7rem}.ff div{padding:.4rem .4rem}.bcg>div{padding:.4rem .7rem}.f{break-after:avoid}ol{margin-bottom:.5rem}li{margin:.1rem 0}p{margin-bottom:.42rem}h3{margin-top:.75rem}section{margin-bottom:.85rem}#body table:not(:has(tr:nth-child(6))),#rev ul{break-inside:avoid}#rev td,#rev th{padding-top:.12rem;padding-bottom:.12rem}#rev h2{margin-top:.75rem!important}#rev li{margin:.04rem 0}}
+</style>
+<h1>Industry analysis</h1>
+<p class="meta">Chapter 6 carries 8 of the 100 marks. Workbook pages 105–129.</p>
+<p>Chapter 5 asked whether the economy will grow. This chapter asks what that means for one industry: how big it can get, what is changing it, how hard its players fight each other, and which numbers to track. Text <mark>marked like this</mark> is what you should be able to recall without looking.</p>
+<div class="map">
+<a href="#role"><b>What is the industry?</b><span>Defining it, cyclicality, market size</span></a>
+<a href="#sec"><b>What is changing it?</b><span>Secular trends, value migration, life cycle</span></a>
+<a href="#porter"><b>How attractive is it?</b><span>Porter, PESTLE, BCG, SCP</span></a>
+<a href="#kpi"><b>What should I measure?</b><span>KPIs, regulation, taxes</span></a>
+</div>
+
+<section id="role" data-t="Role and defining">
+<h2>What industry analysis does, and defining the industry</h2>
+<p class="pg">Workbook 6.1–6.2, pages 105–107</p>
+<p>Economic analysis tells you whether the economy will grow or decline. Industry analysis tells you <mark>how each industry is affected under those economic conditions</mark>, and how the players in it are likely to react.</p>
+<div class="tw"><table><tr><th>Word</th><th>Meaning</th><th>Workbook examples</th></tr>
+<tr><td>Industry</td><td>A group of firms offering the <mark>same or similar products or services, for the same customer need</mark></td><td>Auto, insurance, steel, telecom, entertainment</td></tr>
+<tr><td>Business sector</td><td>A broad category of <b>similar and related industries</b></td><td>Financial services sector: insurance, banking, credit rating, investment banking. Industrial metals sector: steel, copper, aluminium</td></tr>
+<tr><td>Economic sector</td><td>A segment of the economy that contributes to <b>national income</b></td><td>Agriculture, manufacturing, public utilities, services</td></tr></table></div>
+<h3>Seven questions an industry analysis must answer</h3>
+<ol><li>Which industry is the company in?</li><li>How much do <b>cyclical trends</b> in the economy affect it?</li><li>What is the <b>potential industry size</b>?</li><li>How has it performed in the past, and what drove that?</li><li>How strong is the competition, and what does that do to <b>pricing power</b>?</li><li>Which <b>secular trends</b> affect it, and are they causing value migration?</li><li>Are there <b>regulatory</b> headwinds or tailwinds?</li></ol>
+<h3>Defining the industry is the first step</h3>
+<p>There are standard classification systems: the <mark>National Industry Classification (NIC) in India</mark>, the Global Industry Classification Standard (GICS), and the North American Industry Classification System (NAICS) in the US. But they may not capture the substance of an industry. NIC has a <b>single class for all passenger car makers</b>, though a luxury car maker and an entry-level car maker behave very differently, so analysts may treat them as different industries.</p>
+<div class="two"><div><h3>Too narrow</h3><p>Call PVR a "cinema exhibitor" and you risk <mark>overlooking other competitors</mark>: satellite channels, OTT platforms such as Netflix and Hotstar, live theatre, live performances and sporting leagues.</p></div>
+<div><h3>Too broad</h3><p>Call it "media and entertainment" and the segments inside have their <mark>own idiosyncrasies and are not strictly comparable</mark>.</p></div></div>
+<p>Cameras show the same problem. Mobile phones first took the sales of entry-level digital cameras and now compete with mid-tier cameras. Define cameras as a standalone industry and you ignore that competition.</p>
+<p><b>The rule:</b> classify a company with the group that shares its <mark>common driving factors</mark>. If PVR is driven by people's wish to spend time outside the home, it belongs to out of home (OOH) entertainment. If it is driven by their wish to watch movie content, it belongs to entertainment media. This matters most when you compare financials, pick peer firms and value the company.</p>
+<h3>GICS: four tiers</h3>
+<div class="tw"><table><tr><th>Tier</th><th>How many</th><th>The workbook's Energy example</th></tr>
+<tr><td>Sector</td><td><mark>11</mark></td><td>Energy</td></tr>
+<tr><td>Industry group</td><td><mark>25</mark></td><td>Energy</td></tr>
+<tr><td>Industry</td><td><mark>74</mark></td><td>Energy Equipment &amp; Services; Oil, Gas &amp; Consumable Fuels</td></tr>
+<tr><td>Sub-industry</td><td><mark>163</mark></td><td>Oil &amp; Gas Drilling; Integrated Oil &amp; Gas; Oil &amp; Gas Refining &amp; Marketing; and others</td></tr></table></div>
+<p class="meta">GICS is hierarchical and widely used by global investors. The counts are as the workbook gives them (source: MSCI, March 2023).</p>
+<details class="chk"><summary>Check yourself: an analyst puts a camera maker in a "cameras only" industry. What is the mistake?</summary><p>The definition is too narrow. It ignores the huge competition from mobile phones with built-in cameras.</p></details>
+</section>
+
+<section id="cyc" data-t="Cyclicality and size">
+<h2>Cyclicality and market size</h2>
+<p class="pg">Workbook 6.3–6.4, pages 108–109</p>
+<p>Economic cycles affect every business, but some far more than others.</p>
+<div class="viz"><h4>Sales through one economic cycle</h4><p>Illustrative shapes, not real data.</p><div id="w1" data-alt="Three lines of sales through an expansion, a recession and a recovery. Deep cyclical sales swing the most, semi-cyclical sales swing moderately, and defensive sales stay almost flat"></div></div>
+<div class="tw"><table><tr><th>Type</th><th>How sales behave</th><th>Examples</th></tr>
+<tr><td>Defensive</td><td>Products have <mark>low income elasticity</mark>: a fall or rise in income does not change demand much. Minimal impact of economic cycles. Prospects are affected <mark>only by secular trends</mark></td><td>Food, agricultural inputs, healthcare</td></tr>
+<tr><td>Semi-cyclical</td><td>Sales grow in an expansion and decline in a recession, but a <mark>base level of demand</mark> keeps sales reasonably healthy even in a recession</td><td>Consumer durables</td></tr>
+<tr><td>Deep cyclical</td><td>Extreme swings in revenue, driven by the <b>economic cycle and/or commodity cycles</b>. In a recession sales drop sharply because most companies <mark>put capacity expansion on hold</mark>. At the first signs of recovery, <mark>pent-up demand</mark> brings massive growth</td><td>Capital goods, steel</td></tr></table></div>
+<h3>Market sizing</h3>
+<p>An <mark>underpenetrated</mark> industry has high growth potential, because there is more headroom. As an industry matures, new growth avenues decline and growth rates come down. So study both the <b>potential size</b> and the <b>current size</b> of the market.</p>
+<ul><li>Current size is hard to measure when there are many <mark>unorganised players or private companies</mark> whose data is not public.</li>
+<li>Potential size needs many assumptions, which can go wrong.</li>
+<li>So <b>past trends</b> supplement the analysis. They show how the industry has grown, what affected growth, and the underlying secular trends.</li></ul>
+<div class="two"><div><h3>Top-down</h3><p>Start from <mark>macro-economic factors</mark> and work down to the industry. Example: patients who took a therapy × average spend per patient.</p></div>
+<div><h3>Bottom-up</h3><p>Look at <mark>individual companies and add up</mark> their data. Example: for every hospital, take the share of revenue that came from the therapy, and total it.</p></div></div>
+<details class="chk"><summary>Check yourself: three organised tyre makers report Rs 6,000, 8,000 and 10,000 crore. About 20% of sales come from the unorganised sector. What is the market size?</summary><p>The three add up to Rs 24,000 crore, which is 80% of the market. 24,000 ÷ 0.80 = Rs 30,000 crore. This is workbook sample question 1. Adding 20% to 24,000 (Rs 28,800 crore) is the usual mistake.</p></details>
+</section>
+
+<section id="sec" data-t="Secular trends, value migration">
+<h2>Secular trends and value migration</h2>
+<p class="pg">Workbook 6.5–6.5.1, pages 109–111</p>
+<p>Secular trends are <mark>long-term trends that displace the production or consumption</mark> of goods and services. Five things drive them, and many other factors can also act as a catalyst.</p>
+<div class="tw"><table><tr><th>Driver</th><th>Workbook example</th></tr>
+<tr><td>Technological advancement</td><td>Horizontal drilling opened up <b>shale gas</b>, which brought a significant fall in the long-term average price of hydrocarbons. Digital cameras made film rolls obsolete. Better batteries are bringing electric vehicles</td></tr>
+<tr><td>Change in income levels</td><td>As disposable income rises, people move to <b>premium products</b></td></tr>
+<tr><td>Demographic changes</td><td>An ageing population in <mark>Japan lowered per capita consumption of beer</mark></td></tr>
+<tr><td>Culture, tastes and preferences</td><td>Western influence in Asian societies raised demand for western clothing. Such change is mostly gradual, but can be sudden (revolution, insurgency, a pandemic)</td></tr>
+<tr><td>Regulation or government policy</td><td><mark>GST made logistics more efficient, which reduced demand for new commercial vehicles</mark></td></tr></table></div>
+<p>A new secular trend causes <b>value migration</b>, and often creates an <mark>inflection point</mark> in the business cycle of the industries it touches.</p>
+<h3>Value migration</h3>
+<p>It happens when something creates a <mark>long-term advantage for one or more entities at the cost of others</mark>. The winner's shareholder value rises and the loser's falls. The winner is the one that adopts the latest technology, catches the change in customer needs, or creates a disruptive innovation.</p>
+<div class="tw"><table><tr><th>Value moves</th><th>Workbook example</th></tr>
+<tr><td>Across geographies</td><td>Shale gas moved value to <b>US</b> oil exploration from other oil-producing countries. Globalisation helped low-cost <b>China</b> against high-cost destinations</td></tr>
+<tr><td>Across industries</td><td>Digital cameras caused a massive decline in the film roll industry. Big companies like <b>Kodak</b> had to shut down</td></tr>
+<tr><td>Across the value chain</td><td>Intense competition in Indian telecom cut the price of mobile services and the value of telecom companies, but <mark>digital content providers gained</mark> from higher consumption</td></tr>
+<tr><td>Across companies in one industry</td><td>Blackberry (Research in Motion) lost its edge among corporate users when many smartphone makers offered similar service. <b>Apple</b> gained</td></tr></table></div>
+<p>Migration between competitors in the same industry happens <mark>to a lesser extent</mark> than the other three. Understanding value migration lets an analyst <b>find opportunities ahead of time and exit losing businesses</b>.</p>
+<p class="meta">In the Blackberry example the workbook says the change came "with the advent of 2G technology". Learn the example as printed.</p>
+<details class="chk"><summary>Check yourself: a price war makes mobile data very cheap. Telecom companies lose value, and video streaming apps gain. Which kind of value migration is this?</summary><p>Migration across the value chain. Value moved from one end of the chain (the network) to the other (the content).</p></details>
+</section>
+
+<section id="life" data-t="Business life cycle">
+<h2>Business life cycle</h2>
+<p class="pg">Workbook 6.5.2, pages 111–112</p>
+<p>The stages a business goes through from its emergence to its eventual decline.</p>
+<div class="viz"><h4>The stages of an industry</h4><p>Redrawn from the workbook's figure. The dashed lines are the two ways it can end.</p><div id="w2" data-alt="Size of the industry over time: flat in the pioneering stage, steep rise in the growth stage, flattening in the matured stage, then either a declining stage or, rarely, reinvention and revival"></div></div>
+<div class="tw"><table><tr><th>Stage</th><th>What you see</th></tr>
+<tr><td>Pioneering</td><td>The industry is just taking shape. <mark>Not widely adopted</mark>. The concept is still being proven, or has just been proven</td></tr>
+<tr><td>Growth</td><td>The concept is found viable. More and more customers adopt the product, so the industry sees <mark>steep growth</mark></td></tr>
+<tr><td>Matured</td><td>Most customers who can use the product <mark>already use it</mark>. Relatively few new customers are left</td></tr>
+<tr><td>Declining</td><td>A change in customer preference or a <mark>new technology replaces the product</mark>. The industry starts losing out to alternatives</td></tr>
+<tr><td>Reinvention and revival</td><td><mark>Very rare</mark>. The product finds a new use in a different application and a new cycle starts</td></tr></table></div>
+<p><b>Call taxis in India</b> went through all the phases. They took shape around the end of the 20th century, grew strongly over the next decade with more telephones and rising consumer income, and declined when <mark>app-based taxi aggregators</mark> arrived.</p>
+<p>Each cycle displaces people and assets. Workers must <b>reskill</b> and move to a new industry or drop out of the workforce, and capacity has to be redirected to another use.</p>
+<div class="trap"><p><b>Common trap.</b> Not every secular trend replaces a product. Shale gas brought a long-term fall in crude oil prices <mark>without displacing the goods being consumed</mark>. Also remember the split: secular trends show the <b>long-term</b> path of a business; for the <b>medium and short term</b>, look at cyclical trends.</p></div>
+<details class="chk"><summary>Check yourself: nearly every household that can use a product already has it, and few new buyers are left. Which stage?</summary><p>Matured. In the growth stage many new customers would still be joining.</p></details>
+</section>
+
+<section id="porter" data-t="Porter's five forces">
+<h2>Industry landscape and Porter's five forces</h2>
+<p class="pg">Workbook 6.6–6.6.1, pages 112–117</p>
+<p><b>Industry landscaping</b> means studying all the players and how they interact: <mark>competitors, customers, suppliers, regulators and emerging technologies</mark>. It shows how the industry will react to outside events. Where competition intensity is <b>low</b>, companies can pass a rise in input costs on to customers, so margins stay intact. Where it is <b>high</b>, pricing pressure cuts profits.</p>
+<p>Four established frameworks help: <mark>Porter's Five Force Model, PESTLE analysis, the BCG Matrix and SCP analysis</mark>.</p>
+<p>The five forces model was developed by <mark>Dr. Michael Porter in 1979</mark>. It judges how attractive an industry is as an investment.</p>
+<div class="viz"><h4>Five forces: three horizontal, two vertical</h4><p>Laid out as in the workbook's picture.</p>
+<div class="ff"><div class="s">Bargaining power of suppliers<span>vertical</span></div><div class="n">Threat of new entrants<span>horizontal</span></div><div class="c">Industry rivalry<span>horizontal</span></div><div class="u">Threat of substitutes<span>horizontal</span></div><div class="b">Bargaining power of buyers<span>vertical</span></div></div></div>
+<div class="two"><div><h3>Unattractive for owners</h3><p>The forces keep profits low: <mark>aviation, telecom, retail, textile, sugar, power</mark>.</p></div><div><h3>Attractive for shareholders</h3><p>The forces are not so strong, so margins stay high for long periods: <mark>education, FMCG, healthcare, IT</mark>.</p></div></div>
+<div class="tw"><table><tr><th>Force</th><th>It is high if</th><th>Workbook examples</th></tr>
+<tr><td>Industry rivalry</td><td>Many companies. Similar products with little or no differentiation. Everyone uses the same strategy (<b>lower prices or longer credit</b>). Customers' switching cost is low or nil</td><td>Aviation, telecom. Result: <mark>lower pricing power and lower incomes</mark></td></tr>
+<tr><td>Threat of substitutes</td><td>Substitutes give an equal or better experience (quality, price, ease). Switching cost is low or nil</td><td>Telegram to SMS, cement pipes to steel and plastic pipes, typewriters to computers, film to digital (<b>Kodak</b>)</td></tr>
+<tr><td>Bargaining power of buyers</td><td>Competitive intensity is strong. Products are standardised. Close substitutes exist and switching cost is low</td><td>It also depends on the size and profile of the buyer, such as the <b>government</b> as a buyer</td></tr>
+<tr><td>Bargaining power of suppliers</td><td>Suppliers are few and buyers many. The input is <b>critical</b>. Low competition with differentiated products. No threat of substitutes. Switching cost is <b>high</b></td><td>Sugarcane for the sugar industry, OPEC for crude oil. Hospitals and schools (absolute) against a vegetable vendor (nil)</td></tr>
+<tr><td>Barriers to entry</td><td>Lots of licensing. Patents and copyrights. Huge investment in specialised assets. Strong brands, distribution, execution skills and customer loyalty</td><td>Skills (IT products), capital (oil and gas), distribution reach (banking and finance), brand loyalty (toothpaste, coffee)</td></tr></table></div>
+<h3>Points the workbook stresses</h3>
+<ul><li><b>Rivalry.</b> A strong competitor with deep pockets can keep <mark>dumping below cost</mark> to drive others out. Charlie Munger: "If only basis of competition in an industry is pricing, it is a <mark>self-defeating business</mark>."</li>
+<li><b>The way out is aggressive innovation.</b> Internally: efficient operations, less working capital, faster turnaround, lower cost of capital. Externally: differentiated products, strong brands, unique positioning. <b>Micromax</b> won a <mark>10% market share in three years</mark> with special features at competitive prices.</li>
+<li><b>Substitutes.</b> Kodak's own engineers invented the first digital camera, but the company did not move to it, to protect its film business. It later filed for bankruptcy. <mark>Power, healthcare and education have no threat of substitutes</mark>. Some substitutes are slow: solar products and LED lights need capex at the start, which deters customers.</li>
+<li><b>Entry barriers.</b> Warren Buffett calls them <mark>"the moat"</mark>: "I look for economic castles protected by unbreachable moats." High barriers give <b>pricing power</b>: the business can sell at a premium without fear of losing customers.</li></ul>
+<h3>The attractive industry</h3>
+<p>It has one or more of these: <mark>low competition, high barriers to entry, weak suppliers' bargaining power, weak buyers' bargaining power, few substitutes</mark>. That gives strong pricing power and high profit margins. The workbook's example is <b>education in India</b>: ample demand, students with little bargaining power, many permissions needed (high barriers), few quality institutions (low competition), salaries decided by the management (weak suppliers), and competing courses that do not win students' confidence (few substitutes).</p>
+<p><b>Two Buffett quotes on industry structure:</b> when a brilliant management tackles a business with bad economics, "it is the reputation of the business that remains intact"; and in "a chronically leaking boat", changing vessels is more productive than patching leaks. Meaning: if the economics of the business are bad, <mark>move your money to a different industry</mark>.</p>
+<div class="trap"><p><b>Common trap.</b> Watch the direction of each phrase. <b>High entry barriers</b> are good for the companies already inside; a <b>high threat of new entrants</b> is bad. A <b>low switching cost</b> raises rivalry, the threat of substitutes and buyers' power. A <b>high switching cost</b> raises suppliers' power.</p></div>
+<p class="meta">The workbook's list of vertical forces is printed with its second item, the bargaining power of customers, run into the next sentence. There are two vertical forces: suppliers and customers.</p>
+<details class="chk"><summary>Check yourself: a factory buys a critical chemical that only two firms make, and changing supplier means rebuilding its process. Which force is strong?</summary><p>The bargaining power of suppliers. Few suppliers, a critical input and a high switching cost.</p></details>
+</section>
+
+<section id="pestle" data-t="PESTLE analysis">
+<h2>PESTLE analysis</h2>
+<p class="pg">Workbook 6.6.2, pages 118–119</p>
+<p>PESTLE studies the <mark>external environment</mark> of a business. It is done more from the view of a business that wants to <mark>set up a unit offshore and is choosing between countries</mark>. Some models add Ethics and Demographics, which makes the acronym <mark>STEEPLED</mark>.</p>
+<div class="tw"><table><tr><th>Factor</th><th>What investors look at</th><th>Workbook example</th></tr>
+<tr><td>Political</td><td>Political structure. <b>Stability in legislation and policy</b>, minimal corruption, bureaucracy, communal tension and violence. Freedom of press, ease of doing business, quick turnaround. Healthy public finances and a consistent fiscal policy</td><td>Communist countries put social objectives first; capitalist ones differ among themselves on welfare</td></tr>
+<tr><td>Economic</td><td>GDP growth, inflation and interest rates, imports and exports, balance of payments and exchange rate stability, financial markets, taxation. <mark>Dependence on other countries for natural resources such as oil, the central bank's monetary policy, forex reserves</mark></td><td>India has seen its worst and best economic phases in the last three decades</td></tr>
+<tr><td>Socio-cultural</td><td>Age, education and skills, health, social values, lifestyle</td><td>Young India against ageing Japan. <mark>Nuclear families and working spouses</mark> raised demand for day care, packaged foods and restaurants</td></tr>
+<tr><td>Technological</td><td>Scientific temper, R&amp;D, a technology-savvy population and institutions</td><td>Countries pushing R&amp;D stay at the forefront</td></tr>
+<tr><td>Legal</td><td>A legal system that supports and protects business. Consistency, <b>no arbitrary changes</b>, transparency, enforcement</td><td>The <mark>Vodafone retrospective tax case</mark>, and the cancellation of telecom and mining licences</td></tr>
+<tr><td>Environmental</td><td>Clear policies on pollution control, waste disposal, mining, protection of flora and fauna, rehabilitation of displaced residents</td><td>Environmental issues are a deterrent for investors as India pushes to be a manufacturing hub</td></tr></table></div>
+<p>Not all factors affect all companies equally. Judge the <b>impact and criticality</b> of each factor for the business.</p>
+<div class="trap"><p><b>Common trap.</b> Forex reserves, the central bank's monetary policy and dependence on imported oil are all <b>economic</b> factors (workbook sample question 3). A retrospective tax demand is a <b>legal</b> factor, not an economic one, because the issue is arbitrary change in law.</p></div>
+<details class="chk"><summary>Check yourself: a country often cancels licences that it has already granted. Which PESTLE factor does an investor mark down?</summary><p>Legal. Investors want consistency in legal matters and no arbitrary changes.</p></details>
+</section>
+
+<section id="bcg" data-t="BCG and SCP">
+<h2>BCG matrix and SCP analysis</h2>
+<p class="pg">Workbook 6.6.3–6.6.4, pages 119–122</p>
+<p>Porter and PESTLE look at industries and economies. The <b>BCG analysis</b>, from the Boston Consulting Group, looks at the <mark>segments of a business as a portfolio</mark>, through two lenses: <b>market growth</b> and <b>cash generation</b>.</p>
+<div class="viz"><h4>The BCG matrix</h4><p>Market share shows cash generation. Market growth shows cash usage.</p>
+<div class="bcg"><i></i><i class="h">High market share</i><i class="h">Low market share</i>
+<i>High market growth</i><div><b>Stars</b><span>Growing fast, large share. Cash generated keeps increasing</span></div><div><b>Question marks</b><span>Growing fast, low share. May use up cash and still fail</span></div>
+<i>Low market growth</i><div><b>Cash cows</b><span>Need little investment. Steady cash from an established share</span></div><div><b>Dogs</b><span>Slow growth, intense competition. Little cash</span></div></div></div>
+<div class="tw"><table><tr><th>Segment</th><th>Workbook examples</th></tr>
+<tr><td>Star</td><td><mark>Cera Sanitaryware</mark>: large share, continuous growth, significant cash</td></tr>
+<tr><td>Cash cow</td><td><mark>Navneet Publications</mark> (books and notebooks): it only has to change the content when a syllabus changes. <mark>Colgate</mark> is another</td></tr>
+<tr><td>Question mark</td><td><mark>Tata Nano</mark> did not succeed. <mark>Bajaj Pulsar</mark> succeeded</td></tr>
+<tr><td>Dog</td><td>No example given</td></tr></table></div>
+<h3>SCP: Structure, Conduct, Performance</h3>
+<div class="flow"><div><b>Structure</b><span>monopoly, oligopoly; how many players</span></div><div><b>Conduct</b><span>commoditised or specialised, seasonal or not, cyclical or not</span></div><div><b>Performance</b><span>RoE, RoIC, WACC</span></div></div>
+<div class="tw"><table><tr><th>Part</th><th>What the analyst studies</th></tr>
+<tr><td>Structure</td><td>Number of players, domination by a few, organised against unorganised, <mark>market size and growth rate, relationship among the players</mark>, threat of substitutes, supplier and buyer equations, backward or forward integration</td></tr>
+<tr><td>Conduct</td><td>Behaviour on pricing and product innovation. Is it cyclical, and what drives the cycle (commodity prices, interest rates, currency)? Skilled or low-skill labour? How do customers choose? Effect of technology and government policy</td></tr>
+<tr><td>Performance</td><td>The financials the industry produces. <b>High return on capital or equity</b> creates wealth for owners in the long run</td></tr></table></div>
+<ul><li>Structure decides conduct, and the two together decide performance.</li>
+<li>SCP is seen as an <mark>extension of Porter's model</mark>. Porter covers structure and conduct; SCP also adds the <b>financial dimension</b>. The structure part overlaps with Porter's five forces and SWOT analysis.</li>
+<li>Conduct examples: umbrellas and raincoats are <b>seasonal</b>, FMCG and pharma run round the year. High interest rates deter buyers of real estate and four-wheelers, but <mark>two-wheelers are not hit as much</mark>. Mining is commoditised; FMCG and white goods sell on brands.</li></ul>
+<details class="chk"><summary>Check yourself: a segment sits in a fast-growing market, has a small share and keeps consuming cash. What is it, and what is the risk?</summary><p>A question mark. It may use up cash to gain share and still not generate enough cash in the end.</p></details>
+</section>
+
+<section id="kpi" data-t="Industry KPIs">
+<h2>Key industry drivers and KPIs</h2>
+<p class="pg">Workbook 6.7, pages 122–125</p>
+<p>Key performance indicators (KPIs) <mark>differ from industry to industry</mark>. Revenue per employee is very useful for a BPO, which is labour driven and bills by head count. It is far less useful for capital-intensive manufacturing.</p>
+<p>Most often analysts take their cue from the companies: the <mark>annual report and the management discussions</mark> show what the players treat as KPIs. Two more guides:</p>
+<div class="two"><div><h3>Unit of pricing</h3><p>What the company treats as one unit when it prices. Simple in manufacturing (goods sold), hard in services. A café like Starbucks seems to price per beverage, but in substance it prices by <mark>how much it expects to earn from one patron</mark>.</p></div>
+<div><h3>Key constraining factors</h3><p>Demand side, supply side and regulatory. Limited market size: track the <mark>penetration rate</mark>. Limited capacity: track the <mark>capacity utilisation rate</mark>. Regulatory limits: track the metrics the regulator follows.</p></div></div>
+<p>Constraints can differ inside one industry and change as it evolves.</p>
+<div class="viz live"><h4>Pick an industry</h4><p>See how the unit of pricing and the main constraint lead to the KPIs.</p>
+<label style="grid-template-columns:auto minmax(0,1fr)">Industry <select id="ind" style="min-width:0;width:100%"></select></label>
+<div class="flow" style="grid-template-columns:1fr 1fr"><div><span>Unit of pricing</span><b id="k1" style="font-size:1.05rem;line-height:1.3"></b></div><div><span>Main constraint</span><b id="k2" style="font-size:1.05rem;line-height:1.3"></b></div></div>
+<p class="say" id="k3"></p></div>
+<div class="tw"><table><tr><th>Industry</th><th>Unit of pricing, and constraint</th><th>KPIs to track</th></tr>
+<tr><td>Airlines, transport, logistics</td><td>Passengers or cargo carried, and the distance. Constraint: capacity</td><td><mark>Passenger or cargo km</mark>, price per passenger or cargo km, capacity and utilisation or occupancy rate</td></tr>
+<tr><td>Automobiles, capital goods</td><td>Quantity of goods sold. Constraint: capacity</td><td>Volume and its growth, <mark>average realisations</mark> and their growth, capacity and its utilisation</td></tr>
+<tr><td>Commercial banks, NBFCs</td><td>Value of the loan; the price is the interest rate. Constraint: deposits, regulatory capital, mandated liquid assets</td><td><mark>Net interest margin, capital adequacy ratios, NPA ratio</mark>, growth in deposits and loans, CRR and SLR, <mark>CASA ratio</mark>. Also the central bank's policy rates</td></tr>
+<tr><td>Consumer goods</td><td>Quantity of goods sold</td><td>Volume and its growth, average price and its growth. For durables in high growth, capacity and utilisation too</td></tr>
+<tr><td>IT services, BPO, KPO</td><td>Head count per project per month: <mark>full time equivalent (FTE)</mark>. Constraint: workforce</td><td>Average FTEs billed, revenue per FTE, <mark>bench strength (spare capacity) and attrition</mark>, constant currency growth, customer concentration and number of "million dollar" customers</td></tr>
+<tr><td>Media</td><td>Print: space in the paper. TV and radio: <b>airtime</b>. Online: views or clicks. Constraint: limited space and airtime</td><td>Readership, viewership (TRPs) or site visitors; average ad realisation per unit; <mark>content acquisition cost</mark></td></tr>
+<tr><td>Retail</td><td>Far less relevant: it is a trading business and can shift products quickly. Constraint: store network</td><td><mark>Number of stores, same stores' sales growth</mark></td></tr>
+<tr><td>Telecom, internet providers</td><td>A <b>subscriber</b>. Constraint: market size, limited by population</td><td><mark>ARPU, subscriber churn rate</mark>, cost of subscriber acquisition, market share</td></tr></table></div>
+<p class="f">Passenger km = Number of passengers × Distance travelled</p>
+<ul><li>IT services are largely export oriented, so realisations swing with foreign currency. That is why analysts use <b>constant currency</b> growth. A "million dollar" customer is billed more than USD 1 million a year.</li>
+<li>Media earns from users and from advertisers, but the <mark>majority comes from advertisement</mark>. To charge more it needs a bigger audience, which needs good content at a reasonable price.</li></ul>
+<details class="chk"><summary>Check yourself: an analyst wants to know whether a retailer's older shops are selling more than last year. Which KPI?</summary><p>Same stores' sales growth. The number of stores only shows how fast the network is expanding.</p></details>
+</section>
+
+<section id="tax" data-t="Regulation and taxes">
+<h2>Regulation, taxes and sources of information</h2>
+<p class="pg">Workbook 6.8–6.10, pages 125–128</p>
+<p>Even small changes in the rules can have a big impact. The workbook's examples: the debate on <b>FDI in multi-brand retail</b> (how much to invest in back-end infrastructure, how much to buy from Indian vendors), <b>mine closures</b> after changes in environment policy, the <b>cancellation of telecom licences</b>, and amendments to the Companies Act.</p>
+<p>Taxes bring the government income, and are also used to <mark>encourage or discourage certain businesses</mark>. Kerala brought in a <mark>"fat tax" in 2017: 14.5% extra on junk foods</mark>. Essential products have no GST or a low rate, and luxury products a much higher rate.</p>
+<div class="two"><div><h3>Direct taxes</h3><p>The person who <b>bears</b> the tax is also the one who <b>pays</b> it to the government. The most common is <mark>income tax</mark>.</p></div>
+<div><h3>Indirect taxes</h3><p>The person who bears the tax is <b>different</b> from the one who collects and pays it. With GST the seller collects, and the <mark>end consumer bears</mark> the tax.</p></div></div>
+<ul><li>To promote research, companies can claim <mark>1.5 times</mark> the actual spend on certain scientific research.</li>
+<li>To discourage delay, interest owed to scheduled commercial banks is deductible <mark>only if it is paid</mark>.</li>
+<li>Such rules make book profit differ from taxable profit. <b>Deferred Tax Asset</b>: you pay more tax today and less later. <b>Deferred Tax Liability</b>: you pay less today and more later.</li></ul>
+<h3>Corporate income tax: four components</h3>
+<div class="tw"><table><tr><th>Component</th><th>Rule in the workbook</th></tr>
+<tr><td>Income tax</td><td><mark>30%</mark> of taxable profit. <mark>25% if total turnover was below Rs 400 crore</mark> in the financial year. Alternative schemes allow 15% to 25% if the company forgoes certain deductions</td></tr>
+<tr><td>Minimum Alternate Tax (MAT)</td><td>If income tax payable is <mark>less than 15% of book profits</mark>, the company pays 15% of book profits, plus surcharge and cess. The excess is a <b>MAT credit</b> against future tax</td></tr>
+<tr><td>Surcharge</td><td>A <mark>tax on tax</mark>. All of it goes to the <b>central government</b>; it is not shared with the states. For assessment year 2025-26: <mark>12%</mark> if total income is above Rs 10 crore, <mark>7%</mark> from Rs 1 crore to Rs 10 crore, nil below Rs 1 crore</td></tr>
+<tr><td>Cess</td><td>Charged on <mark>tax plus surcharge</mark>, and usable only for its stated purpose. Now <mark>4%, for health and education</mark></td></tr></table></div>
+<p class="f">Total tax = Income tax + Surcharge on the tax + Cess on (tax + surcharge)</p>
+<p>Example: taxable profit Rs 20 crore, turnover above Rs 400 crore. Tax = 30% = Rs 6 crore. Surcharge 12% = Rs 0.72 crore. Cess = 4% of 6.72 = Rs 0.27 crore. Total = <b>Rs 6.99 crore</b>.</p>
+<h3>Indirect and other taxes</h3>
+<div class="tw"><table><tr><th>Tax</th><th>What it is</th><th>Remember</th></tr>
+<tr><td>GST</td><td>Charged at the time of sale, as a percentage of the invoice value</td><td>Sellers deduct the GST they paid to suppliers (<mark>tax credit</mark>) to avoid double taxation. Most goods and services are at <mark>5% and 18%</mark>; rates run from <mark>0% to 40%</mark></td></tr>
+<tr><td>Excise duty</td><td>Tax on <b>production</b></td><td rowspan="2">Now only on <mark>liquor, petrol and diesel</mark>, which are outside GST. VAT is charged by <b>state governments</b></td></tr>
+<tr><td>VAT</td><td>Tax on <b>sale</b> of products</td></tr>
+<tr><td>Customs duty</td><td>Tax on <b>imported</b> products</td><td>The rate depends on the product</td></tr>
+<tr><td>Road tax</td><td>A lifetime tax paid upfront by buyers of new automobiles</td><td>Raises the cost of a vehicle, so it affects auto sales, auto ancillaries and general insurers</td></tr>
+<tr><td>Stamp duty</td><td>Paid when a document is registered, mostly on purchase or sale of an asset</td><td>Affects real estate, and investment management firms including stock brokers and AMCs</td></tr>
+<tr><td>Securities Transaction Tax (STT)</td><td>Paid at the time of sale of securities</td><td><mark>Discourages short-term trading</mark>, so it affects stock traders and broking firms</td></tr></table></div>
+<p><b>Where to find industry information:</b> industry reports (journals and media), annual reports of companies in the industry (the <mark>Management Discussion and Analysis</mark> section), publications of associations and trade bodies, and the relevant ministry's website or publications.</p>
+<details class="chk"><summary>Check yourself: a dealer collects Rs 18 lakh of GST from customers and has paid Rs 11 lakh of GST to suppliers. How much goes to the government?</summary><p>Rs 7 lakh. The dealer takes credit for the Rs 11 lakh already paid and remits only the balance.</p></details>
+</section>
+<div class="noprint"><h2>Ready?</h2><p>Read the revision sheet once, then take the chapter test. Aim for 75% or more.</p><div class="acts"><button class="btn" data-go="rev">Revision sheet</button><button class="btn p" data-go="test">Go to the test</button></div></div>
+<!--/NOTES-->
+<!--REV-->
+<h1>Revision sheet</h1>
+<p class="meta">Five minutes, just before a test or on exam day.</p>
+<h2 style="margin-top:2rem">Frameworks and their parts</h2>
+<div class="tw"><table>
+<tr><td>Cyclicality</td><td>Defensive (food, agri inputs, healthcare), semi-cyclical (consumer durables), deep cyclical (capital goods, steel)</td></tr>
+<tr><td>Market sizing</td><td>Top-down: from macro factors. Bottom-up: add up the companies</td></tr>
+<tr><td>Secular trend drivers</td><td>Technology, income levels, demographics, culture and tastes, regulation or policy</td></tr>
+<tr><td>Value migration</td><td>Across geographies, industries, the value chain, and (less) companies in one industry</td></tr>
+<tr><td>Life cycle</td><td>Pioneering, growth, matured, declining; rarely reinvention and revival</td></tr>
+<tr><td>Porter (1979)</td><td>Horizontal: substitutes, new entrants, rivals. Vertical: suppliers, buyers</td></tr>
+<tr><td>Attractive industry</td><td>Low competition, high entry barriers, weak suppliers, weak buyers, few substitutes</td></tr>
+<tr><td>PESTLE</td><td>Political, Economic, Socio-cultural, Technological, Legal, Environmental. STEEPLED adds Ethics and Demographics</td></tr>
+<tr><td>BCG</td><td>Stars, cash cows, question marks, dogs. Lenses: market growth and cash generation</td></tr>
+<tr><td>SCP</td><td>Structure, Conduct, Performance. An extension of Porter with the financial dimension</td></tr>
+<tr><td>Corporate income tax</td><td>Income tax, MAT, surcharge, cess</td></tr></table></div>
+<h2 style="margin-top:2.4rem">Numbers and names to remember</h2>
+<div class="tw"><table>
+<tr><td>GICS</td><td>4 tiers: 11 sectors, 25 industry groups, 74 industries, 163 sub-industries</td></tr>
+<tr><td>Micromax</td><td>10% market share in three years</td></tr>
+<tr><td>Kerala fat tax</td><td>2017, 14.5% extra on junk foods</td></tr>
+<tr><td>Income tax</td><td>30%; 25% if turnover is below Rs 400 crore; 15% to 25% under alternative schemes</td></tr>
+<tr><td>MAT</td><td>15% of book profits</td></tr>
+<tr><td>Surcharge</td><td>12% above Rs 10 crore, 7% from Rs 1 crore to Rs 10 crore, nil below Rs 1 crore</td></tr>
+<tr><td>Cess</td><td>4%, health and education, on tax plus surcharge</td></tr>
+<tr><td>GST</td><td>Mostly 5% and 18%; range 0% to 40%</td></tr>
+<tr><td>R&amp;D deduction</td><td>1.5 times the actual spend</td></tr>
+<tr><td>BCG examples</td><td>Star: Cera Sanitaryware. Cash cow: Navneet, Colgate. Question mark: Tata Nano (failed), Bajaj Pulsar (succeeded)</td></tr>
+<tr><td>Quotes</td><td>Munger: pricing as the only basis is self-defeating. Buffett: the moat; the leaking boat</td></tr></table></div>
+<h2 style="margin-top:2.4rem">Easily confused</h2>
+<div class="tw"><table>
+<tr><td>Industry or business sector</td><td>Industry: same product, same need. Business sector: a group of related industries</td></tr>
+<tr><td>Semi-cyclical or deep cyclical</td><td>Semi: a base level of demand in a recession. Deep: extreme swings, capacity plans put on hold</td></tr>
+<tr><td>Top-down or bottom-up</td><td>Top-down: patients × spend. Bottom-up: add up each hospital's revenue from the therapy</td></tr>
+<tr><td>Cross industry or value chain</td><td>Cross industry: film rolls lose to digital cameras. Value chain: telecom loses, content providers gain</td></tr>
+<tr><td>Star or question mark</td><td>Both grow fast. Star: large share. Question mark: low share</td></tr>
+<tr><td>Cash cow or dog</td><td>Both grow slowly. Cash cow: steady cash. Dog: little cash, intense competition</td></tr>
+<tr><td>Structure or conduct</td><td>Structure: players, market size, growth rate. Conduct: pricing, seasonality, cyclicality</td></tr>
+<tr><td>Surcharge or cess</td><td>Surcharge: tax on tax, all to the centre. Cess: on tax plus surcharge, for a stated purpose</td></tr>
+<tr><td>Direct or indirect tax</td><td>Direct: the same person bears and pays. Indirect: the consumer bears, the seller pays</td></tr>
+<tr><td>Excise or VAT</td><td>Excise: on production. VAT: on sale, by the states. Both only on liquor, petrol, diesel</td></tr>
+<tr><td>ARPU or FTE</td><td>ARPU: telecom, revenue per user. FTE: IT services, head count billed</td></tr></table></div>
+<h2 style="margin-top:2.4rem">Memory hooks</h2>
+<ul><li>High rivalry: lower pricing power, lower incomes</li><li>Low switching cost helps rivals, substitutes and buyers. High switching cost helps suppliers</li><li>Moat = entry barrier = pricing power</li><li>Unattractive: aviation, telecom, retail, textile, sugar, power. Attractive: education, FMCG, healthcare, IT</li><li>Forex reserves, monetary policy, oil dependence: economic. Vodafone tax case: legal</li><li>KPI = unit of pricing + key constraint</li><li>Limited market: penetration rate. Limited capacity: utilisation rate</li><li>Organised sales ÷ (1 − unorganised share) = market size</li><li>Tax, then surcharge on the tax, then cess on both</li></ul>
+<div class="acts noprint"><button class="btn p" data-go="test">Go to the test</button></div>
+<!--/REV-->
