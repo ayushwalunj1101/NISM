@@ -1,0 +1,427 @@
+<!--NAME-->Technical Analysis<!--/NAME-->
+<!--NOTES-->
+<style>
+:root{--up:#1f8a4c}:root[data-theme=dark]{--up:#56c98a}
+.g4,.g3,.g2{display:grid;gap:.9rem 1.1rem;margin:.5rem 0 .1rem}
+.g4{grid-template-columns:repeat(4,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g2{grid-template-columns:1fr 1fr}
+.g4>div,.g3>div,.g2>div{min-width:0}.g4 .w2{grid-column:span 2}
+.cd b{display:block;font-size:.95rem;margin-top:.3rem;color:var(--ink)}.cd span{display:block;color:var(--soft);font-size:.86rem;line-height:1.35}
+.cd i{font-style:normal;font-weight:700;font-size:.74rem;letter-spacing:.04em;text-transform:uppercase;display:block}
+.cd i.bu{color:var(--up)}.cd i.be{color:var(--warm)}
+.fg text,.cs text{font-size:10.5px}.fg text.b{font-size:11px}
+.five{display:grid;grid-template-columns:repeat(5,1fr);gap:.9rem;margin:.5rem 0 .1rem}
+.five b{display:block;font-size:.98rem;color:var(--ink)}.five span{display:block;color:var(--soft);font-size:.86rem;line-height:1.35}
+.five em{font-style:normal;font-weight:700;color:var(--accent);display:block;font-size:.8rem}
+.keep{break-inside:avoid}.po{display:none}
+td.n,th.n{white-space:nowrap}
+table.r td:first-child{font-weight:600;padding-right:.9rem}
+.odd{border-left:3px solid var(--line);padding:.1rem 0 .1rem .9rem;margin:1rem 0;color:var(--soft);font-size:.93rem}
+.odd b{color:var(--ink)}
+@media(max-width:640px){.g4,.g3{grid-template-columns:1fr 1fr}.g2{grid-template-columns:1fr}.five{grid-template-columns:1fr 1fr}}
+@media print{.two,.trap,.g4,.g3,.g2,.five,p,li,.keep,tr,.odd{break-inside:avoid}.viz{margin:.5rem 0}table{font-size:8.3pt}td,th{padding-top:.2rem;padding-bottom:.2rem}body{font-size:8.8pt}details.chk{margin-top:.45rem;padding:.3rem .7rem}section{margin-bottom:.7rem}.pl label,.pl .np{display:none}.po{display:block}#rev td,#rev th{padding-top:.14rem;padding-bottom:.14rem}#rev h2{margin-top:.9rem!important}#rev li{margin:.05rem 0}.cd span,.five span{font-size:7.6pt}.cd b,.five b{font-size:8.6pt}.g4,.g3,.g2,.five{gap:.5rem .8rem}.odd{margin:.5rem 0;font-size:8.2pt}.viz svg{max-height:128px}.cd svg{max-height:98px}.cd.w2 svg{max-height:128px}.g6p{grid-template-columns:repeat(6,1fr)}.viz h4{margin-bottom:.1rem}.viz p{margin-bottom:.3rem}.trap{margin:.6rem 0}.viz.brk{break-inside:auto}.cd{break-inside:avoid}.viz h4{break-after:avoid}.viz{padding:.45rem .7rem;margin:.45rem 0}ul{margin-bottom:.35rem}li{margin:.05rem 0}}
+</style>
+<h1>Reading the market from its own price and volume</h1>
+<p class="meta">Chapter 15 carries 15 of the 100 marks, the most of any chapter. Workbook pages 296–331.</p>
+<p>Fundamental analysis asks what a company is worth. Technical analysis ignores that question and studies only what the market has already done: <b>price and volume</b>. This chapter is mostly pictures and definitions, so the notes draw every chart, pattern and indicator. In all drawings a <b>lightly filled green</b> candle is an up day and a <b>solid red</b> candle is a down day. Text <mark>marked like this</mark> is what you should be able to recall without looking. There is very little to calculate: the few rules with numbers are collected in the revision sheet.</p>
+<div class="map">
+<a href="#basic"><b>Ideas and charts</b><span>Five assumptions, six chart types</span></a>
+<a href="#dow"><b>Dow Theory and trends</b><span>Six tenets, three trends, three phases</span></a>
+<a href="#candles"><b>Patterns and levels</b><span>Candles, triangles, support, trendlines</span></a>
+<a href="#ma"><b>Indicators</b><span>Averages, MACD, RSI, ADX, RSC, OBV</span></a>
+</div>
+
+<section id="basic" data-t="Assumptions">
+<h2>What technical analysis assumes</h2>
+<p class="pg">Workbook 15.1, pages 296–297</p>
+<p>Technical analysis is a method of evaluating securities by analysing <mark>statistical trends gathered from trading activity, primarily price and volume</mark>. Fundamental analysis looks at a company's financial health. Technical analysis assumes that <mark>all relevant information is already reflected in the price</mark>.</p>
+<div class="viz"><h4>The five assumptions</h4>
+<div class="five">
+<div><em>1</em><b>Price discounts everything</b><span>All known and unknown information, economic, political, psychological, is already in the price. Analysts look only at price and volume</span></div>
+<div><em>2</em><b>Price moves in trends</b><span>Up, down or sideways. Once a trend is established it is more likely to continue than to reverse</span></div>
+<div><em>3</em><b>History repeats itself</b><span>Behaviour is cyclical and driven by human psychology, so past patterns recur under similar conditions</span></div>
+<div><em>4</em><b>Market action is predictable, to a degree</b><span>Patterns give probabilistic insights, not certainty. It is about managing risk, not guaranteeing outcomes</span></div>
+<div><em>5</em><b>Volume confirms price</b><span>High volume during a breakout or a reversal adds credibility to the move</span></div>
+</div></div>
+<p>It is used across asset classes, from <b>equities and currencies to commodities and crypto</b>, and is especially favoured for <mark>short- to medium-term trading</mark>.</p>
+<div class="tw"><table class="r"><tr><th>Feature</th><th>Technical analysis</th><th>Fundamental analysis</th></tr>
+<tr><td>Focus</td><td>Price action and market behaviour</td><td><mark>Intrinsic value</mark> of the asset</td></tr>
+<tr><td>Data source</td><td><mark>Historic price and volume</mark> data</td><td>Financial statements, economic reports, industry publications</td></tr>
+<tr><td>Time horizon</td><td>Short and medium term trading</td><td>Long-term investment decisions</td></tr>
+<tr><td>Tools</td><td>Chart patterns and indicators: RSI, MAs, MACD, OBV</td><td>Cash flow statements, DCF valuation, SWOT, ratio analysis</td></tr>
+<tr><td>Assumption</td><td>The current price captures all the information; the trend is likely to continue</td><td>At times market prices may deviate from intrinsic value</td></tr>
+<tr><td>Objective</td><td>Forecast price movements and trading opportunities</td><td>Identify undervalued or overvalued assets</td></tr>
+<tr><td>Followed by</td><td>Traders, chartists, speculators, short-term investors</td><td>Fund managers, portfolio managers, value investors, long-term investors</td></tr></table></div>
+<p>The chapter's closing summary: technical analysis is <mark>a guide and not a guarantee</mark>. Success hinges on <b>discipline, risk management and understanding market context</b>. It is most effective when <b>combined with broader macroeconomic insights and sentiment analysis</b>. Critics argue it can be <b>self-fulfilling</b>, yet its widespread use reinforces its relevance.</p>
+</section>
+
+<section id="charts" data-t="Chart types">
+<h2>Six ways to draw the same prices</h2>
+<p class="pg">Workbook 15.2, pages 297–300</p>
+<div class="viz"><h4>One price history, six charts</h4><p>The same made-up 24 days of trading, drawn six ways.</p>
+<div class="g3 g6p">
+<div class="cd"><div class="fg" data-f="line" data-alt="Line chart: one continuous line through the closing prices"></div><b>Line</b><span>Closing prices only, as one continuous line</span></div>
+<div class="cd"><div class="fg" data-f="bar" data-alt="Bar chart: each day is a vertical bar from low to high, with a small tick on the left for the open and on the right for the close"></div><b>Bar (OHLC)</b><span>Bar from low to high. Left tick: open. Right tick: close</span></div>
+<div class="cd"><div class="fg" data-f="candle" data-alt="Candlestick chart: each day is a candle with a body between open and close and thin shadows to the high and the low"></div><b>Candlestick</b><span>Same four prices, with a colour-coded body</span></div>
+<div class="cd"><div class="fg" data-f="pnf" data-alt="Point and figure chart: columns of X for rising prices and columns of O for falling prices, with no time axis"></div><b>Point and figure</b><span>Columns of X (rising) and O (falling). No time, no volume</span></div>
+<div class="cd"><div class="fg" data-f="renko" data-alt="Renko chart: equal sized bricks, each drawn only after the price has moved by a fixed amount"></div><b>Renko</b><span>A new brick only after a fixed price move</span></div>
+<div class="cd"><div class="fg" data-f="heikin" data-alt="Heikin-Ashi chart: candles built from averaged prices, giving longer runs of the same colour"></div><b>Heikin-Ashi</b><span>Candles made from averaged prices: smoother runs</span></div>
+</div></div>
+<div class="tw"><table class="r"><tr><th>Chart</th><th>Built from</th><th>Best suited for</th><th>Remember</th></tr>
+<tr><td>Line</td><td><mark>Closing prices</mark> over time</td><td>Quick trend visualisation, long-term perspective</td><td>Does <b>not</b> capture open, high, low</td></tr>
+<tr><td>Bar (OHLC)</td><td>Open, High, Low, Close</td><td><mark>Detailed price action</mark> and identifying volatility</td><td>Highlights the <b>price range and directional bias</b></td></tr>
+<tr><td>Candlestick</td><td>The same OHLC, as "candles"</td><td>Patterns like <mark>Doji, Hammer, Engulfing</mark>, and market psychology</td><td>Like a bar chart but visually much clearer; <b>colour-coded bodies</b></td></tr>
+<tr><td>Point and figure</td><td>Price movements only</td><td><mark>Breakout levels and support/resistance zones</mark></td><td><mark>Ignores time and volume</mark>. Filters noise; ideal for long-term trend analysis</td></tr>
+<tr><td>Renko</td><td>Fixed price movements, called <mark>bricks</mark>, not time intervals</td><td>Clarity on trends, momentum tracking</td><td>Smoothens minor fluctuations; good for <mark>trailing stop</mark> strategies</td></tr>
+<tr><td>Heikin-Ashi</td><td>Adjusted candles that <mark>average price data</mark></td><td>Trend-following strategies</td><td>Reduces noise; <mark>filters out whipsaws</mark>, so the trader stays longer in the trade</td></tr></table></div>
+<div class="viz"><h4>The parts of a candle</h4>
+<div class="g2"><div class="fg" data-f="anatomy" data-alt="Two candles. On the up candle the close is at the top of the body and the open at the bottom. On the down candle the open is at the top and the close at the bottom. Thin lines above and below the body run to the high and to the low"></div>
+<div><p style="color:var(--ink)"><b>Real body:</b> the difference between the open and the close. <b>Shadows</b> (also called wicks; the lower one is the tail): the thin lines up to the high and down to the low.</p><p style="color:var(--ink)"><b>Up day</b> (left, green, lightly filled): close above open. <b>Down day</b> (right, red, solid): close below open.</p></div></div></div>
+<div class="trap"><p><b>Common trap.</b> Three charts "reduce noise" in the workbook's words, each in its own way: point and figure <b>ignores time</b>, Renko uses <b>bricks</b>, Heikin-Ashi <b>averages</b>. Only the line chart drops the open, high and low.</p></div>
+</section>
+
+<section id="dow" data-t="Dow Theory">
+<h2>Dow Theory</h2>
+<p class="pg">Workbook 15.3, pages 300–302</p>
+<p>Developed by <mark>Charles Dow</mark> in a series of editorials between <mark>1900 and 1902</mark>. After his death his successors <mark>William Hamilton and Robert Rhea</mark> organised it into a formal theory. It has <mark>six tenets</mark>.</p>
+<div class="tw"><table class="r"><tr><th>Tenet</th><th>What it says</th><th>Link the workbook draws</th></tr>
+<tr><td>1. The market discounts everything</td><td>All known information, economic, political or psychological, is already in stock prices</td><td>Aligns with the <mark>Efficient Market Hypothesis</mark></td></tr>
+<tr><td>2. The market has <mark>three trends</mark></td><td><b>Primary:</b> long-term bull or bear market. <b>Secondary:</b> corrections or rallies within it, <b>weeks to months</b>. <b>Tertiary:</b> minor, short-term, <b>days to weeks</b></td><td>Moving averages and trendlines across time frames</td></tr>
+<tr><td>3. Primary trends have <mark>three phases</mark></td><td><b>Accumulation:</b> smart money enters quietly. <b>Public participation:</b> the broader market joins as momentum builds. <b>Distribution:</b> smart money exits; retail investors often enter or exit late</td><td>Mirrors <mark>Wyckoff's market cycle</mark></td></tr>
+<tr><td>4. Indices must confirm each other</td><td>For a trend to be valid, both major indices must move in the same direction, for example <mark>Nifty and Sensex</mark></td><td>Intermarket analysis, sector rotation signals</td></tr>
+<tr><td>5. Volume confirms the trend</td><td>Volume should <mark>increase in the direction of the primary trend</mark></td><td>On-Balance Volume, Volume Profile</td></tr>
+<tr><td>6. Trends persist until clear reversal</td><td>A trend is assumed to be in effect until there is a <b>definite signal of reversal</b></td><td>Trend-following, trailing stops, moving average crossovers</td></tr></table></div>
+<div class="viz"><h4>Three trends, and the three phases of a primary trend</h4>
+<div class="g2">
+<div class="fg" data-f="trends" data-alt="A long rising price path is the primary trend. A fall of some weeks inside it is a secondary correction. Small wiggles of a few days inside the correction are tertiary trends"></div>
+<div class="fg" data-f="phases" data-alt="A price curve in three parts. It is flat during accumulation when smart money enters, rises steeply during public participation, and flattens at the top during distribution when smart money exits"></div>
+</div></div>
+<p><b>Why it still matters:</b> it gives a structured lens to interpret price action, integrates psychological cycles with technical signals, and adapts to modern tools such as candlestick patterns, algorithmic trading and AI-driven sentiment analysis.</p>
+<div class="trap"><p><b>Common trap.</b> Sample question 1: "the market has <b>four</b> trends" is not a tenet. Three trends, three phases, six tenets. The sample question words tenet 4 as "the <b>averages</b> must confirm each other". Bull, bear and sideways are kinds of <b>primary</b> trend, not the three trends.</p></div>
+</section>
+
+<section id="trends" data-t="Three trends">
+<h2>Primary, secondary and tertiary trends</h2>
+<p class="pg">Workbook 15.4, pages 302–307</p>
+<div class="tw"><table class="r"><tr><th></th><th>Primary</th><th>Secondary</th><th>Tertiary</th></tr>
+<tr><td>What</td><td>The dominant, long-term move: <b>bull, bear or sideways</b></td><td>An intermediate move that <mark>corrects or retraces</mark> the primary trend</td><td>Short-term moves, the <b>smallest wave</b>; can run with or against the larger trends</td></tr>
+<tr><td>Lasts</td><td>Typically <mark>one year or more</mark></td><td>A few weeks to several months: <mark>3 weeks to 3 months</mark>, sometimes more</td><td>A few days to a few weeks: typically <mark>less than three weeks</mark>; some definitions up to <b>six weeks</b></td></tr>
+<tr><td>Driven by</td><td>Macro forces: economic cycles, monetary policy, fiscal policy, geopolitical stability, investor psychology</td><td>Macro data, central bank policy shifts, geopolitical events, earnings surprises, <b>technical exhaustion</b></td><td>Market sentiment, news events, technical triggers</td></tr>
+<tr><td>Volume</td><td>Rises in the direction of the trend</td><td>Typically <mark>lower</mark> than in the primary trend: a lack of conviction</td><td>Spikes on breakouts, but <b>less reliable</b> than in primary trends</td></tr>
+<tr><td>Tools</td><td><mark>50 or 100 DMA</mark>, trendlines, Dow Theory, MACD, higher highs and lows</td><td>Fibonacci retracement, trendlines and channels, <mark>50 DMA</mark>, volume, RSI or Stochastic</td><td><mark>5, 10 or 20-day EMAs</mark>, RSI, Stochastic, candlestick patterns, volume, intraday or weekly pivots</td></tr>
+<tr><td>Used for</td><td>Portfolio allocation, risk management, timing entries and exits</td><td>Buying dips or selling rallies, avoiding panic, <b>swing trading</b></td><td>Fine-tuning entry and exit, tight stop-losses; for <b>short-term and swing traders</b></td></tr></table></div>
+<div class="two"><div><h3>Kinds of primary trend</h3>
+<div class="tw"><table><tr><th>Type</th><th>Description</th><th>Sentiment</th></tr>
+<tr><td><b>Bull</b></td><td>Sustained rise, driven by optimism, growth, liquidity</td><td>Confidence and expansion</td></tr>
+<tr><td><b>Bear</b></td><td>Prolonged decline, often from contraction or crisis</td><td>Fear and contraction</td></tr>
+<tr><td><b>Sideways</b></td><td>A horizontal range: indecision or equilibrium</td><td>Neutral or uncertain</td></tr></table></div>
+<p>In a bull market, <b>buying breakouts or holding growth stocks</b> tends to outperform. Bear markets favour <b>defensive sectors, hedging or short selling</b>.</p></div>
+<div><h3>Kinds of secondary trend</h3>
+<div class="tw"><table><tr><th>Primary</th><th>Secondary</th><th>Description</th></tr>
+<tr><td>Bull market</td><td><mark>Correction</mark>, a "pullback"</td><td>Temporary decline, often <mark>10–20%</mark>, before the uptrend resumes</td></tr>
+<tr><td>Bear market</td><td><mark>Rally</mark>, a "relief rally"</td><td>Short-term bounce before the downtrend continues</td></tr></table></div>
+<p>They let the market <b>digest prior gains or losses, shake out weak hands and reset overbought or oversold conditions</b>.</p></div></div>
+<div class="viz"><h4>Reading a trend, and how far a correction goes</h4>
+<div class="g4">
+<div class="cd"><div class="fg" data-f="hh" data-alt="A rising zigzag. Each high is above the last high and each low is above the last low"></div><b>Higher highs, higher lows</b><span>Bullishness</span></div>
+<div class="cd"><div class="fg" data-f="ll" data-alt="A falling zigzag. Each high is below the last high and each low is below the last low"></div><b>Lower highs, lower lows</b><span>Bearishness</span></div>
+<div class="cd w2"><div class="fg" data-f="retr" data-alt="A share rises from 100 to 160 rupees and then corrects. The zone between one third back at 140 and two thirds back at 120 is shaded. Fibonacci levels are marked at 137.1 for 38.2 percent, 130 for 50 percent and 122.9 for 61.8 percent"></div><b>A rise from Rs 100 to Rs 160, then a correction</b><span>Shaded: the Dow Theory zone. Ticks on the right: Fibonacci levels</span></div>
+</div></div>
+<p class="f">A secondary trend retraces <mark>1/3rd to 2/3rd</mark> of the previous primary move (Dow Theory). Fibonacci reversal zones: <mark>38.2%, 50%, 61.8%</mark></p>
+<p><b>Worked on the drawing.</b> The move is 160 − 100 = 60. One-third is 20 and two-thirds is 40, so the correction would typically end between <b>Rs 140 and Rs 120</b>. The 50% Fibonacci level is 160 − 30 = <b>Rs 130</b>. The percentage is applied to the <b>move</b>, not to the price, and is measured back from the top. The workbook gives the fractions but no worked example; this is the standard way to apply them.</p>
+<ul><li>The workbook's swing trader uses a <b>Fibonacci retracement</b> to go long during a <b>50% correction</b> in a bull market.</li>
+<li><b>Declining volume</b> during a correction suggests it is <mark>temporary</mark>. A price crossing below or above the 50 DMA can signal a secondary move.</li>
+<li>Secondary trends can be extremely volatile because they are <b>emotionally driven</b>; moves are sharp around news.</li>
+<li><b>Nifty 50, 2020–21:</b> primary trend, the bullish recovery after the COVID crash. Secondary, the <mark>September–October 2020 correction of about 7%</mark> on global risk-off sentiment. The market then made new highs by early 2021.</li>
+<li><b>Tertiary trends</b> are "the <mark>heartbeat of the market</mark>": quick, rhythmic, sometimes erratic. They form the building blocks of <b>flags, pennants or wedges</b>. Their three risks: <b>noise versus signal, whipsaws, overtrading</b> (which raises transaction costs and risk). Long-term investors best ignore them.</li></ul>
+<details class="chk noprint"><summary>Check yourself: a stock rises for six months, corrects for five weeks, and inside the correction has rallies and pullbacks of 3–5 days each. Name the three trends.</summary><p>This is the workbook's own illustration. The six-month rise is the primary uptrend, the five-week fall is a secondary correction, and the 3–5 day moves are tertiary trends.</p></details>
+<div class="odd"><p><b>Where the workbook is loose.</b> The tertiary trend is given three durations: "days to weeks" in the tenet, "typically less than three weeks" in its own section, and "up to six weeks" in some definitions. A correction is "often 10–20%", yet the Nifty example is about 7%. Learn each phrase as printed.</p></div>
+</section>
+
+<section id="candles" data-t="Candle patterns">
+<h2>Eight candlestick reversal patterns</h2>
+<p class="pg">Workbook 15.5, pages 307–311</p>
+<p>A reversal pattern needs something to reverse, so <b>where</b> it appears matters as much as its shape. The eight patterns come in four pairs: each bullish pattern has a bearish twin.</p>
+<div class="viz brk"><h4>The eight patterns</h4><p>The pattern is inside the dashed box. Lightly filled green: up day. Solid red: down day.</p>
+<div class="g4">
+<div class="cd"><div class="cs" data-p="hammer" data-alt="after four falling candles, a candle with a tiny body at the top and a long lower shadow, followed by rising candles"></div><i class="bu">Bullish · 1 candle</i><b>Hammer</b><span>After a decline. Small body, lower shadow at least twice the body</span></div>
+<div class="cd"><div class="cs" data-p="hang" data-alt="after four rising candles, a candle with a tiny body at the top and a long lower shadow, followed by falling candles"></div><i class="be">Bearish · 1 candle</i><b>Hanging man</b><span>The same shape, but after an up move</span></div>
+<div class="cd"><div class="cs" data-p="bulle" data-alt="after a run of red candles, a small red candle is followed by a large green candle whose body covers it completely"></div><i class="bu">Bullish · 2 candles</i><b>Bullish engulfing</b><span>Small red, then a large green body that engulfs it</span></div>
+<div class="cd"><div class="cs" data-p="beare" data-alt="after a run of green candles, a green candle is followed by a larger red candle whose body covers it completely"></div><i class="be">Bearish · 2 candles</i><b>Bearish engulfing</b><span>A red body engulfs the previous green body</span></div>
+<div class="cd"><div class="cs" data-p="pierce" data-alt="after falling candles, a red candle is followed by a green candle that opens lower with a gap and closes above the middle of the red body"></div><i class="bu">Bullish · 2 candles</i><b>Piercing pattern</b><span>Near the bottom. Green covers at least half of the red</span></div>
+<div class="cd"><div class="cs" data-p="dcc" data-alt="after rising candles, a green candle is followed by a red candle that opens higher with a gap and closes below the middle of the green body"></div><i class="be">Bearish · 2 candles</i><b>Dark cloud cover</b><span>Near the top. Gap up, then red closes below the midpoint</span></div>
+<div class="cd"><div class="cs" data-p="mstar" data-alt="a tall red candle, then a small candle with long wicks below it, then a tall green candle"></div><i class="bu">Bullish · 3 candles</i><b>Morning star</b><span>Tall red, small body, tall green</span></div>
+<div class="cd"><div class="cs" data-p="estar" data-alt="a large green candle, then a small candle above it, then a large red candle closing near the middle of the first candle"></div><i class="be">Bearish · 3 candles</i><b>Evening star</b><span>Large green, small body, large red</span></div>
+</div></div>
+<div class="tw"><table class="r"><tr><th>Pattern</th><th>Where</th><th>The rules in the workbook</th></tr>
+<tr><td>Hanging man</td><td>After an <b>up move</b>, small or large, with at least a few bars moving higher</td><td>Small real body, long lower shadow <mark>at least twice the real body</mark>, little or no upper shadow. The close can be above or below the open, just near it. The shadow shows <b>sellers took control for part of the period</b>. Only an early warning: the <mark>next candle must close lower</mark>. Traders exit longs or go short <mark>during or after the confirmation candle, not before</mark></td></tr>
+<tr><td>Hammer</td><td>After a <b>price decline</b></td><td>Same shape; the tail at least <b>two times</b> the height of the body. Sellers could not take prices lower, the selling got absorbed and <b>buyers pushed the price back near the open</b>. The price must start <mark>moving up</mark> after it: this is <mark>confirmation</mark>. Trade after the confirmation candle</td></tr>
+<tr><td>Bullish engulfing</td><td>After a run of red candles</td><td>A small red candle, then next day a large green candle whose <b>body completely engulfs</b> the red body. Likely to signal a reversal when preceded by <mark>four or more red candlesticks</mark>: traders also look at the preceding candles</td></tr>
+<tr><td>Bearish engulfing</td><td>Anywhere, but more significant <mark>after a price advance</mark></td><td>A red candle completely engulfs the previous day's green candle. The <mark>real body</mark> is what matters. Ideally both candles are long compared with the bars around them: two very small bars are <b>far less significant</b>. In <b>choppy markets</b> it has lesser significance and should be ignored</td></tr>
+<tr><td>Dark cloud cover</td><td>Near the <mark>top of the congestion area</mark>, in an existing uptrend</td><td>Two candles. A bullish candle, then a <b>gap up</b> the next day that turns into a bearish candle, which <mark>closes below the midpoint</mark> of the bullish candle</td></tr>
+<tr><td>Piercing pattern</td><td>Near the <mark>bottom of the congestion area</mark></td><td>Two candles: first red (a down day), second green (an up day), with a <b>significant gap</b> between the red's close and the green's open. The green body must cover <mark>at least half</mark> of the red candle</td></tr>
+<tr><td>Morning star</td><td>After a fall</td><td>Three candles: a <b>tall red</b>, a smaller <b>red or green</b> candle with a short body and long wicks, a <b>tall green</b>. The middle candle is a moment of <mark>indecision</mark> where bears begin to give way to bulls. The <b>third candle confirms</b> the reversal</td></tr>
+<tr><td>Evening star</td><td>Within an uptrend</td><td>Three candles: a <b>large green</b>, a small-bodied candle (red or green) that <b>closes above</b> the first, and a <b>large red</b> that opens below the middle candle and <mark>closes near the centre of the first bar's body</mark></td></tr></table></div>
+<p>A <b>congestion area</b> (workbook footnote) is a price range where the market trades repeatedly over a period, <b>typically several weeks</b>, before eventually breaking out upward or downward.</p>
+<div class="viz pl"><h4>Try the shape test of a hammer or hanging man</h4><p>The candle opens at 100. <span class="np">Move the sliders to change its body and shadows.</span><span class="po">Shown: a close 1.5 above the open, an upper shadow of 0.5 and a lower shadow of 5.</span></p>
+<label>Close minus open <input type="range" id="cb" min="-5" max="5" step="0.5" value="1.5"><output id="ocb"></output></label>
+<label>Upper shadow <input type="range" id="cu" min="0" max="8" step="0.5" value="0.5"><output id="ocu"></output></label>
+<label>Lower shadow <input type="range" id="cl" min="0" max="12" step="0.5" value="5"><output id="ocl"></output></label>
+<div id="cw" data-alt="One candle drawn from the chosen open, close, high and low, with each price labelled"></div>
+<p class="f" id="fc"></p><p class="say" id="sc"></p>
+<p class="np">The workbook gives one number: the lower shadow must be at least twice the real body. It gives no number for a "small" body or for "little or no" upper shadow. This tool takes them as a body of up to 3 and an upper shadow no longer than the body.</p></div>
+<div class="trap"><p><b>Common trap.</b> Hammer and hanging man are the <b>same candle</b>. After a decline it is a hammer (bullish). After an up move it is a hanging man (bearish). Sample question 2 tests exactly this. Dark cloud cover and piercing are both <b>two-candle</b> patterns: dark cloud at the <b>top</b>, piercing at the <b>bottom</b> (sample question 3). The stars have <b>three</b> candles. And a dark cloud cover is not an engulfing: its red candle closes below the midpoint of the green body, not below the whole body.</p></div>
+<details class="chk"><summary>Check yourself: a green candle opens at Rs 500 and closes at Rs 520. Next day the price opens at Rs 526 and closes at Rs 508. Which pattern, and why not a bearish engulfing?</summary><p>Dark cloud cover: a gap up (526 against 520) that turns into a red candle closing below the midpoint of Rs 510. It is not an engulfing because the close of 508 is still above the green candle's open of 500.</p></details>
+<div class="odd"><p><b>Workbook slips.</b> Section 15.5 is headed "Chart Reversal Patterns" though all eight are candlestick patterns. The bearish engulfing is said to indicate "a pullback to the upside with a larger downtrend": the sentence is garbled, so learn it as a bearish pattern that matters most after an advance. The middle candle of the evening star is first called "red", then "red or green". The first chapter objective, "recognise key reversal patterns like", is left unfinished.</p></div>
+</section>
+
+<section id="cons" data-t="Triangles, flags">
+<h2>Consolidation patterns: triangles, flags, pennants</h2>
+<p class="pg">Workbook 15.6, pages 312–314</p>
+<p>Here the price pauses in a narrowing or sideways range and then, usually, carries on. These are drawn with <b>trendlines along the highs and the lows</b>.</p>
+<div class="viz brk"><h4>Five patterns and the target rule</h4>
+<div class="g3">
+<div class="cd"><div class="fg" data-f="trisym" data-alt="Symmetrical triangle: the highs get lower and the lows get higher until the two lines meet, then the price breaks out"></div><b>Symmetrical triangle</b><span>Lower highs and higher lows. Can break either way</span></div>
+<div class="cd"><div class="fg" data-f="triasc" data-alt="Ascending triangle: a flat resistance line on top and a rising line under higher lows, then a breakout upward"></div><b>Ascending triangle</b><span>Same resistance, higher lows. Bullish continuation</span></div>
+<div class="cd"><div class="fg" data-f="tridesc" data-alt="Descending triangle: a flat support line at the bottom and a falling line over lower highs, then a breakdown"></div><b>Descending triangle</b><span>Same lows, lower highs. Continuation in a downtrend</span></div>
+<div class="cd"><div class="fg" data-f="flag" data-alt="Flag: a sharp rise called the flagpole, then a small rectangle drifting sideways or slightly lower, then another rise"></div><b>Flag</b><span>After a sharp rally, a sideways rectangle</span></div>
+<div class="cd"><div class="fg" data-f="pennant" data-alt="Pennant: a sharp rise called the flagpole, then a small triangle, then another rise"></div><b>Pennant</b><span>After a sharp rally, a small triangle</span></div>
+<div class="cd"><div class="fg" data-f="target" data-alt="The height of a triangle at its thickest point, marked h, is added to the breakout point to give the target"></div><b>Profit target</b><span>Height at the thickest point, projected from the breakout</span></div>
+</div></div>
+<div class="tw"><table class="r"><tr><th>Pattern</th><th>What the workbook says</th></tr>
+<tr><td>Symmetrical triangle</td><td>A period of <mark>consolidation</mark> before the price is forced to break out or break down. A breakdown from the <b>lower</b> trend line marks the start of a new <b>bearish</b> trend; a breakout from the <b>upper</b> line, a new <b>bullish</b> trend. "Also known as a <mark>wedge</mark> chart pattern"</td></tr>
+<tr><td>Ascending triangle</td><td>A series of <mark>higher lows while repeatedly testing the same resistance</mark>. Normally seen in an uptrend; a <mark>bullish continuation</mark> pattern. Signals strengthening buying pressure: bulls gain almost full control, running up to the top resistance line. Long if the price breaks above the top; short if it breaks below the lower trendline</td></tr>
+<tr><td>Descending triangle</td><td><mark>Lower highs and same-level lows</mark>. Normally seen in a <b>downtrend</b>; a continuation pattern. A signal to take a <b>short position</b>. Bears gain more control, running down to the bottom support line</td></tr>
+<tr><td>Flags and pennants</td><td><mark>Continuation</mark> patterns, traded the same way; the names are often used interchangeably. The price moves <b>sideways or slightly lower after a sharp rally</b>: a rectangle is a <b>flag</b>, a small triangle a <b>pennant</b>. The sharp rise before it is the <mark>flagpole</mark>. Traders go long when the price <b>breaks out above the upper trendline</b></td></tr></table></div>
+<p class="f">Profit target = breakout point <mark>plus or minus the height of the triangle at its thickest point</mark></p>
+<p><b>Worked example.</b> Resistance Rs 250, lowest low Rs 220. Height = 30. Breakout upward: target = 250 + 30 = <b>Rs 280</b>. For a breakdown below a support of Rs 400 with a height of 40: 400 − 40 = <b>Rs 360</b>. The trendlines of a triangle must run along <mark>at least two swing highs and lows</mark>.</p>
+<div class="odd"><p><b>Different from common usage.</b> Most textbooks treat a wedge as a separate pattern from a symmetrical triangle. In the exam, follow the workbook: the symmetrical triangle "is also known as a wedge". The chapter objectives also name "Rectangles", which the text mentions only as the shape of a flag.</p></div>
+</section>
+
+<section id="sr" data-t="Support, resistance">
+<h2>Support and resistance</h2>
+<p class="pg">Workbook 15.7, pages 314–317</p>
+<div class="two"><div><p><b>Support</b> is a price level where a <mark>downtrend is expected to pause due to a concentration of demand</mark>. It acts like a <b>floor</b>.</p></div>
+<div><p><b>Resistance</b> is a price level where an <mark>uptrend is expected to pause due to a concentration of supply</mark>. It acts like a <b>ceiling</b>.</p></div></div>
+<div class="viz"><h4>A range, and what happens after a breakout</h4>
+<div class="g2">
+<div class="fg" data-f="range" data-alt="A price moving up and down between a support band at the bottom, where demand is concentrated, and a resistance band at the top, where supply is concentrated"></div>
+<div class="fg" data-f="flip" data-alt="A price tests a resistance line twice, breaks out above it with volume, falls back to the same line, and rises again. The old resistance now acts as support"></div>
+</div></div>
+<p><b>Why they matter:</b> they are <mark>psychological anchors</mark> (traders remember past levels where reversals occurred); they cause <mark>order clustering</mark> (buy and sell orders pile up near them); they define <b>stop-loss and take-profit zones</b>; breakouts or bounces from them <b>confirm trend direction</b>.</p>
+<div class="tw"><table class="r"><tr><th>Type</th><th>Description</th><th>Workbook example</th></tr>
+<tr><td>Horizontal</td><td>Flat levels where the price repeatedly reverses</td><td>A stock resisting around Rs 1,950</td></tr>
+<tr><td>Trendline</td><td>Diagonal lines joining higher lows (support) or lower highs (resistance)</td><td>Upward sloping support in a bull trend</td></tr>
+<tr><td>Moving averages</td><td><mark>Dynamic</mark> support or resistance based on averages</td><td>Price bouncing off the <b>50 DMA</b></td></tr>
+<tr><td>Fibonacci levels</td><td>From the retracement ratios <mark>23.6%, 38.2%, 61.8%</mark></td><td>A stock retracing 23.6% from a swing high</td></tr>
+<tr><td>Pivot points</td><td>Calculated from the previous period's <mark>high, low and close</mark></td><td>Generally used in <b>intraday</b> trading</td></tr>
+<tr><td>Psychological levels</td><td><b>Round numbers</b> such as Rs 1,000 or Rs 10,000</td><td>Nifty <b>25,000</b></td></tr></table></div>
+<ul><li><b>Role reversal:</b> once a support is broken it often becomes a <mark>new resistance, and vice versa</mark>. Three reasons: <b>trapped traders exiting at breakeven</b>, a shift in market sentiment, repositioning of institutional orders.</li>
+<li><b>Breakout:</b> the price moves <mark>decisively beyond the level with volume confirmation</mark>. <b>False breakout:</b> it breaches the level for a while but <b>quickly reverses, trapping traders</b>. Volume and candlestick confirmation (bullish engulfing, hammer) help validate a breakout.</li>
+<li><b>Finding levels:</b> swing highs and lows, consolidation zones; indicators (MACD, Bollinger Bands, RSI levels); chart patterns (double tops and bottoms, head and shoulders, triangles); volume. A level that lines up on <b>daily and weekly</b> charts is more significant.</li></ul>
+<div class="two"><div><h3>What makes a level strong</h3>
+<div class="tw"><table><tr><th>Factor</th><th>Implication</th></tr>
+<tr><td>Number of touches</td><td>More touches, stronger level</td></tr>
+<tr><td>Volume at the level</td><td>Higher volume, greater conviction</td></tr>
+<tr><td>Time spent near it</td><td>Longer consolidation, more significant</td></tr>
+<tr><td>Recency</td><td>Recent levels carry more weight</td></tr></table></div></div>
+<div><h3>Four ways to use a level</h3>
+<div class="tw"><table><tr><th>Trade</th><th>Rule</th></tr>
+<tr><td>Bounce</td><td>Buy near support, sell near resistance</td></tr>
+<tr><td>Breakout</td><td>Enter on a confirmed breakout with volumes</td></tr>
+<tr><td>Pullback entry</td><td>Wait for the price to <b>retest</b> the broken level</td></tr>
+<tr><td>Stop-loss</td><td>Just below support or above resistance</td></tr></table></div></div></div>
+<ul><li><b>Limitations:</b> levels are <mark>zones, not exact prices</mark>; drawing them is <b>subjective</b>; in a trending market levels may be less respected; news and events can override them.</li>
+<li><b>Advanced terms:</b> <b>order blocks</b> are institutional buying and selling zones. <b>Liquidity pools</b> are areas around which stop orders cluster. <mark>VWAP</mark> (Volume-Weighted Average Price) is a dynamic level often used by <b>intraday</b> traders. <b>Anchored VWAP</b> is tied to a specific event such as earnings or a breakout.</li>
+<li><b>Workbook cases:</b> the Nifty found strong support around <mark>24,350</mark> from May to September 2025 after multiple tests. Reliance Industries faced resistance around <mark>1300</mark> from October 2021 to July 2023, before the breakout in January 2024.</li></ul>
+<div class="trap"><p><b>Common trap.</b> Two Fibonacci lists. For <b>secondary trends</b> the workbook gives 38.2%, 50%, 61.8%. For <b>support and resistance</b> it gives 23.6%, 38.2%, 61.8%. Check which table the question is quoting. Pivot points use the high, low and <b>close</b>, not the open; the workbook gives no formula for them.</p></div>
+</section>
+
+<section id="tl" data-t="Trendlines">
+<h2>Trendlines and channels</h2>
+<p class="pg">Workbook 15.8, pages 317–319</p>
+<div class="viz"><h4>A trendline joins swing points. A channel adds a parallel line</h4>
+<div class="g2">
+<div class="fg" data-f="tline" data-alt="On the left an upward trendline is drawn under a series of higher lows. On the right a downward trendline is drawn over a series of lower highs"></div>
+<div class="fg" data-f="channel" data-alt="An ascending channel made of two parallel lines, one along the highs and one along the lows. The price breaks out above it and the target is the breakout point plus the width of the channel"></div>
+</div></div>
+<div class="two"><div><h3>Trendline</h3>
+<ul><li>A <mark>straight line connecting two or more price points</mark>, extended into the future as a line of support or resistance.</li>
+<li><b>Upward</b>, joining <mark>higher lows</mark>: bullish momentum. <b>Downward</b>, joining <mark>lower highs</mark>: bearish momentum. <b>Sideways</b>: consolidation or a rangebound market.</li>
+<li>Needs <mark>at least two points</mark>; <mark>three or more</mark> increase its reliability.</li>
+<li>Drawn through <b>wicks or closing prices</b>, depending on the strategy, and adjusted as new data comes in.</li>
+<li>Used to judge trend strength, time entry and exit, and place stop-losses.</li></ul></div>
+<div><h3>Channel</h3>
+<ul><li><mark>Two parallel trendlines</mark>, one along the highs and one along the lows.</li>
+<li><b>Ascending:</b> higher highs and higher lows, bullish. <b>Descending:</b> lower highs and lower lows, bearish. <b>Horizontal:</b> equal highs and lows, rangebound.</li>
+<li>Start from a valid trendline; the parallel line starts from the <b>opposite swing point</b>.</li>
+<li>The <mark>width of the channel reflects volatility</mark>.</li>
+<li>Trade within it: <b>buy at support, sell at resistance</b>. On a breakout, the target comes from the <mark>channel width projection</mark>.</li></ul></div></div>
+<div class="tw"><table class="r"><tr><th>Heading</th><th>Items</th></tr>
+<tr><td>Trendline strategies</td><td><b>Bounce trades:</b> enter when the price touches the line, with confirmation such as a bullish candle. <b>Breakout trades:</b> enter on a decisive breakout with volumes. <b>Trailing stop:</b> use the line to trail stop-losses</td></tr>
+<tr><td>Channel strategies</td><td><b>Range trading:</b> buy near the lower boundary, sell near the upper. <b>Breakout trading:</b> enter on a breakout with <b>retest</b> confirmation. <b>Channel width targeting:</b> project the breakout move using the channel height</td></tr>
+<tr><td>Validation</td><td>Breakouts with <mark>rising volume</mark> are more reliable. Candlestick patterns near the lines (engulfing, hammer, shooting star). RSI divergence or MACD crossovers near the boundaries. Lines visible on <b>higher time frames</b> carry more weight</td></tr>
+<tr><td>Common pitfalls</td><td><mark>Forcing lines</mark> to fit a bias rather than the price. <b>Ignoring breakouts:</b> not adjusting lines after they are invalidated. <b>Overreliance:</b> using them without confirmation from other tools</td></tr></table></div>
+<p><b>Channel width example.</b> Lower boundary Rs 700, upper boundary Rs 740: width 40. A breakout above Rs 740 projects to 740 + 40 = <b>Rs 780</b>. <b>Workbook case, Reliance Industries:</b> an uptrend line joined lows from <b>Rs 1,100 to Rs 1,400 in 2023</b>; a parallel line from the swing highs made an ascending channel; the price broke above it in <b>early 2024</b> with volume spikes, a bullish continuation.</p>
+</section>
+
+<section id="ma" data-t="Averages, MACD">
+<h2>Moving averages and the MACD</h2>
+<p class="pg">Workbook 15.9.1 and 15.9.2, pages 320–322</p>
+<p>A moving average (MA) is a <mark>smoothened version of prices</mark>: the average of daily, weekly or monthly <b>closing prices</b>. When it points up, the trend is up. MAs are <mark>lagging indicators</mark>, but very useful for identifying major trends.</p>
+<div class="viz pl"><h4>A moving average is smooth, but late</h4><p>Seventy days of a made-up price with its simple moving average. <span class="np">Change the number of days in the average.</span></p>
+<label>Average over <input type="range" id="mn" min="3" max="30" step="1" value="10"><output id="omn"></output></label>
+<div id="mw" data-alt="A jagged price line that rises, falls and rises again, with a smoother moving average line that turns later than the price does"></div>
+<p class="say" id="sm"></p></div>
+<ul><li>When <b>monthly, weekly and daily</b> MAs move in the same direction, there is a strong probability the current trend <mark>continues</mark>.</li>
+<li>A stock trading <b>at or near its rising MA</b> could be a good time to buy, and vice versa.</li>
+<li>A combination of short, medium and long averages works well. The workbook's choice: <mark>13, 21 and 34 period EMAs</mark>, based on the <b>Fibonacci series</b>.</li></ul>
+<div class="viz"><h4>The order of the price and the three EMAs</h4>
+<div class="g4">
+<div class="cd"><div class="fg" data-f="emaup" data-alt="In an uptrend the price is on top, then the 13 EMA, then the 21 EMA, with the 34 EMA at the bottom, all rising and fanning apart"></div><b>Uptrend</b><span>Price &gt; 13 EMA &gt; 21 EMA &gt; 34 EMA</span></div>
+<div class="cd"><div class="fg" data-f="emadn" data-alt="In a downtrend the price is at the bottom, then the 13 EMA, then the 21 EMA, with the 34 EMA on top, all falling and fanning apart"></div><b>Downtrend</b><span>Price &lt; 13 EMA &lt; 21 EMA &lt; 34 EMA</span></div>
+<div class="w2"><ul style="margin:0"><li>In a bull market the price usually takes <mark>support around its 34 EMA</mark>. In a downtrend it tends to <b>resist</b> around its 34 EMA.</li><li>All three <b>rising and moving away</b> from each other: a <b>strong bull market</b>. All three falling and moving apart: <b>strong selling pressure</b>.</li><li>Together they give an early indication of a shift in momentum.</li></ul></div>
+</div></div>
+<h3>MACD: Moving Average Convergence Divergence</h3>
+<p>It shows a <mark>shift in momentum</mark> and confirms the likelihood of a trend remaining in force. The short-term average keeps converging towards and diverging from the long-term average, hence the name.</p>
+<p class="f">Default (fast) MACD line = difference between the <mark>26 EMA and the 12 EMA</mark>. Slow line = <mark>9 EMA</mark> of the default line</p>
+<div class="viz"><h4>Reading the two MACD lines</h4><p>Top: price. Bottom: fast MACD (solid) and slow MACD (dashed) around the zero baseline.</p>
+<div class="g2"><div class="fg" data-f="macd" data-alt="The price makes two peaks, the second higher than the first. Below it the fast MACD line crosses over the slow line while both are rising, which is a buy. At the second price peak the MACD makes a lower peak than before, and then the fast line crosses down the slow line"></div>
+<div><ul style="margin:0;color:var(--ink)"><li><b>Buy</b> when, with both lines rising, the <mark>fast MACD crosses the slow MACD</mark>. Also buy when the fast is already above the slow and makes a <b>new upturn after almost touching it</b>.</li><li>Fast above slow and both rising: an established uptrend is likely to <b>continue</b> (and vice versa).</li><li>Price makes a <b>higher high</b>, MACD a <b>lower high</b>: the stock is <mark>losing upward momentum</mark>.</li><li>Price makes a <b>new low</b>, MACD a <b>higher low</b>: losing downward momentum, likely to <b>bottom out</b>.</li></ul></div></div></div>
+<div class="tw"><table class="r"><tr><th>What you see</th><th>What the workbook says it means</th></tr>
+<tr><td>Zero baseline</td><td>Separates confirmed bull from confirmed bear markets. A crossover of the zero baseline <mark>should not be used for trading</mark></td></tr>
+<tr><td>Steep or shallow</td><td>A steep MACD suggests a <b>powerful move</b>; a shallow one, lack of power. The fast line draws away from the slow when momentum is accelerating</td></tr>
+<tr><td>Constant distance between the lines</td><td>The <b>trend is in place</b></td></tr>
+<tr><td>A bulge in the fast line far above the slow</td><td>A <mark>buying climax</mark>: can lead to a sideways market or a mild correction</td></tr>
+<tr><td>MACD goes flat or turns in a strong trend</td><td>Not necessarily a reversal: momentum has gone out <b>for the time being</b>; the trend may resume after consolidation. A reversal after a strong move can be a <b>false signal</b>: the stock is merely losing speed</td></tr>
+<tr><td>Double top or double bottom in the MACD</td><td>A <mark>trend reversal could be likely</mark></td></tr>
+<tr><td>Weekly or monthly MACD clearly trending down</td><td><b>Avoid</b> the stock</td></tr></table></div>
+<p>The MACD shows changes in <b>momentum, not necessarily in price</b>, so it must be used with other indicators and price action. <b>At times</b> it serves as a leading indicator by showing a shift in momentum not yet visible on the price chart.</p>
+<div class="odd"><p><b>Different from common usage.</b> Elsewhere the MACD is written as the 12 EMA minus the 26 EMA, and its 9 EMA is called the signal line. The workbook says "the difference between 26 EMA and the 12 EMA" and calls the 9 EMA line the <b>slow line</b>. Sample question 4 expects "the 26-period EMA and the 12-period EMA".</p></div>
+</section>
+
+<section id="osc" data-t="RSI, ADX">
+<h2>RSI and ADX</h2>
+<p class="pg">Workbook 15.9.3 and 15.9.4, pages 323–325</p>
+<h3>Relative Strength Index (RSI)</h3>
+<p>The RSI measures the <mark>speed and magnitude of a security's recent price changes</mark> to evaluate overvalued and undervalued conditions. It is an <b>oscillator</b> on a scale of <mark>zero to 100</mark>. It <b>can be a lead indicator</b>, and it performs well in a market that is in a <mark>trading range</mark>.</p>
+<div class="viz"><h4>Levels and divergence</h4>
+<div class="g2">
+<div class="fg" data-f="rsi" data-alt="An RSI line on a scale from zero to one hundred. The band above 70 is marked overbought and the band below 30 is marked oversold"></div>
+<div class="fg" data-f="diverg" data-alt="Bullish divergence. The price makes a new low, lower than its last low, while the RSI makes a low that is higher than its last low"></div>
+</div></div>
+<div class="tw"><table class="r"><tr><th>Reading</th><th>Meaning</th></tr>
+<tr><td>Above <mark>70</mark></td><td>Overbought</td></tr>
+<tr><td>Below <mark>30</mark></td><td>Oversold</td></tr>
+<tr><td>Bull market</td><td>The RSI will rarely fall below <mark>44–45</mark></td></tr>
+<tr><td>Bear market</td><td>The RSI will rarely rise above <mark>50–55</mark></td></tr>
+<tr><td>Strong trend</td><td>It can <b>stay overbought</b> (70 and above) for a long time in a strongly trending bull market, and stay oversold (30 and below) in an extremely bearish one</td></tr>
+<tr><td><mark>Bullish divergence</mark></td><td>In an oversold market the stock makes a <b>new low</b> while the RSI does not. An <b>early buy</b> signal</td></tr>
+<tr><td><mark>Bearish divergence</mark></td><td>In an overbought market the stock makes a <b>new high</b> while the RSI does not. An <b>early sell</b> signal</td></tr></table></div>
+<p>The workbook gives no period and no formula for the RSI.</p>
+<h3>Average Directional Index (ADX)</h3>
+<div class="viz"><h4>Strength from the ADX, direction from the two DMI lines</h4>
+<div class="g2"><div class="fg" data-f="adx" data-alt="The ADX line starts below 25 and rises above it. The plus DMI line crosses over the minus DMI line from below while the ADX is rising, which is a buy signal"></div>
+<div><ul style="margin:0;color:var(--ink)"><li>ADX measures the <mark>strength of the trend</mark>, not its direction: it registers strength whether the price is trending up or down.</li><li>Built on a moving average of <b>price range expansion</b>. Default setting: <mark>14 bars</mark>.</li><li>A single line from <b>zero to 100</b>, usable on any trading vehicle: stocks, MFs, ETFs, futures.</li><li>Plotted with <b>+DMI and −DMI</b>, which the workbook calls the two Directional Moving Indicators.</li></ul></div></div></div>
+<div class="tw"><table class="r"><tr><th>Reading</th><th>Meaning</th></tr>
+<tr><td>ADX below <mark>25</mark></td><td>A weak trend or no trend</td></tr>
+<tr><td>ADX rising, especially past 25</td><td>A strong trend</td></tr>
+<tr><td>+DMI crosses <b>over</b> −DMI from the lower side, ADX rising</td><td><mark>Buy</mark> signal</td></tr>
+<tr><td>+DMI crosses <b>down</b> −DMI from the upper side, ADX rising</td><td><mark>Sell</mark> signal</td></tr>
+<tr><td>A DMI crossover while the ADX is weak</td><td><b>Avoid</b>: the trade is highly unlikely to succeed</td></tr></table></div>
+<div class="trap"><p><b>Common trap.</b> The RSI works best in a <b>trading range</b>, not in a strong trend: "the RSI is a very good indicator in a strongly trending market" is a wrong option in sample question 5. A <b>new low</b> in price without one in the RSI is <b>bullish</b>. The RSI cannot go above 100. A rising ADX does <b>not</b> mean a rising price. 70 and 30 belong to the RSI, 25 to the ADX, 100 to the RSC.</p></div>
+<details class="chk noprint"><summary>Check yourself: the workbook's Nifty case. The index bottomed near 16,900 in March 2023, rallied until September 2024 and then went sideways. What did the RSI and the MACD show?</summary><p>From December 2023 to September 2024 the RSI stayed overbought, as it can in a strong trend. At the September 2024 high the MACD did not make a new high: a negative divergence. There was no MACD buy signal in the first week of October 2024, and a fall of the RSI below 40 is not likely in a strong bull market.</p></details>
+</section>
+
+<section id="vol" data-t="RSC, OBV">
+<h2>RSC and On Balance Volume</h2>
+<p class="pg">Workbook 15.9.5 and 15.9.6, pages 325–327</p>
+<h3>Relative Strength Comparatives (RSC)</h3>
+<div class="viz"><h4>One stock against a benchmark</h4>
+<div class="g2"><div class="fg" data-f="rsc" data-alt="An RSC line that stays below 100 for a long time, then turns up and crosses 100. Below 100 the stock is underperforming the benchmark and above 100 it is outperforming"></div>
+<div><ul style="margin:0;color:var(--ink)"><li>A <mark>ratio chart</mark> comparing the performance of one security with another. Also called the Relative Strength Indicator or <b>Price Relative Indicator</b>.</li><li>Benchmark in the workbook: the <b>Nifty50</b>. A <mark>5–6 year</mark> time frame is sufficient.</li><li>The value is <mark>normalised to 100</mark> and plotted against the price.</li><li><b>Above 100:</b> outperforming the benchmark. <b>Below 100:</b> underperforming.</li><li>A good buy: it <mark>stayed below 100 for a long time, then turns up and crosses 100</mark>.</li></ul></div></div></div>
+<p><b>Three uses:</b> gauge a stock against a <b>benchmark index</b>; compare it with its <b>sector or industry group</b>; find stocks that <b>hold up well in market declines</b> or show weakness in upswings.</p>
+<h3>On Balance Volume (OBV)</h3>
+<p class="f">Close higher than yesterday's close: <mark>add</mark> the day's volume. Close lower: <mark>subtract</mark> it</p>
+<div class="viz"><h4>Building and reading the OBV</h4>
+<div class="g2"><div><div class="tw"><table><tr><th>Day</th><th class="n">Close</th><th class="n">Volume</th><th class="n">OBV</th></tr>
+<tr><td>Start</td><td class="n">100</td><td class="n"></td><td class="n">50</td></tr>
+<tr><td>1</td><td class="n">102, higher</td><td class="n">+4</td><td class="n">54</td></tr>
+<tr><td>2</td><td class="n">101, lower</td><td class="n">−3</td><td class="n">51</td></tr>
+<tr><td>3</td><td class="n">105, higher</td><td class="n">+6</td><td class="n">57</td></tr></table></div><p>Volumes in lakh shares. The numbers are made up to show the rule.</p></div>
+<div class="fg" data-f="obv" data-alt="The OBV line, called OBV 1, zigzags upward. It crosses above its rising 20 period average, called OBV 20, which is a buy, and then stays above it"></div></div></div>
+<ul><li>OBV should <b>rise steadily with rising prices</b> and fall steadily with declining prices. In a divergence, <mark>volume generally precedes price</mark>.</li>
+<li>The OBV line (<b>OBV 1</b>) is read with its <mark>20-period average (OBV 20)</mark>, on the weekly or the monthly chart.</li>
+<li><b>Very bullish:</b> OBV 1 makes an upward zigzag above a steadily rising OBV 20. <b>Very bearish:</b> a downward zigzag below a steadily falling OBV 20.</li>
+<li><b>Buy:</b> OBV 1 crosses the rising OBV 20 on the upside, or is above it and makes a new upturn. <b>Sell:</b> OBV 1 crosses the falling OBV 20 on the downside.</li>
+<li>A <b>bulge</b> in OBV 1 far beyond OBV 20: a <mark>buying climax</mark>. A higher high in price <b>without</b> a higher OBV 1: buying pressure is fading.</li>
+<li>A pronounced weakening of the OBV on long-term charts: <mark>smart money may be exiting at higher levels</mark> without making it obvious.</li>
+<li>The <b>weekly and daily</b> OBV charts should confirm a buy signal on the <b>monthly</b> chart.</li>
+<li>Workbook example: the weekly OBV of <b>Maharashtra Scooters</b> turned up in <b>May 2023</b>; the stock delivered <b>4X</b> returns from there.</li></ul>
+<div class="trap"><p><b>Common trap.</b> RS<b>I</b> and RS<b>C</b> are different things. The RSI looks at one security's own price changes on a 0 to 100 scale (70 and 30). The RSC compares a stock with a benchmark around 100. The workbook makes it worse by also calling the RSC the "Relative Strength <b>Indicator</b>". "Buying climax" appears twice: a bulge in the fast MACD, and a bulge in OBV 1.</p></div>
+<div class="odd"><p><b>Named but not explained.</b> The chapter objectives mention Bollinger Bands and the text names the Stochastic Oscillator, Volume Profile, the Doji, the shooting star, double tops and head and shoulders. None of them is defined in the chapter.</p></div>
+</section>
+<!--/NOTES-->
+<!--REV-->
+<h1>Revision sheet</h1>
+<p class="meta">Five minutes, just before a test or on exam day.</p>
+<h2 style="margin-top:2rem">Every number, period and level</h2>
+<div class="tw"><table>
+<tr><td class="n">5, 6, 3, 3</td><td>Five assumptions of technical analysis. Six tenets of Dow Theory. Three trends. Three phases of a primary trend</td></tr>
+<tr><td class="n">1900–1902</td><td>Charles Dow's editorials. Hamilton and Rhea formalised the theory</td></tr>
+<tr><td class="n">One year or more</td><td>Primary trend</td></tr>
+<tr><td class="n">3 weeks to 3 months</td><td>Secondary trend (a few weeks to several months; "weeks to months" in the tenet)</td></tr>
+<tr><td class="n">Under 3 weeks</td><td>Tertiary trend (a few days to a few weeks; some definitions up to 6 weeks)</td></tr>
+<tr><td class="n">10–20%</td><td>Usual size of a correction in a bull market. Nifty, Sept–Oct 2020: about 7%</td></tr>
+<tr><td class="n">1/3rd to 2/3rd</td><td>How much of the primary move a secondary trend retraces (Dow Theory)</td></tr>
+<tr><td class="n">38.2%, 50%, 61.8%</td><td>Fibonacci reversal zones for secondary trends</td></tr>
+<tr><td class="n">23.6%, 38.2%, 61.8%</td><td>Fibonacci ratios in the support and resistance table</td></tr>
+<tr><td class="n">50 or 100 DMA</td><td>Primary trend. The 50 DMA also for secondary moves and as dynamic support</td></tr>
+<tr><td class="n">5, 10, 20-day EMA</td><td>Tertiary trend</td></tr>
+<tr><td class="n">13, 21, 34 EMA</td><td>The Fibonacci combination. Support or resistance around the 34 EMA</td></tr>
+<tr><td class="n">26, 12 and 9 EMA</td><td>MACD: difference between the 26 EMA and the 12 EMA; slow line is the 9 EMA of it</td></tr>
+<tr><td class="n">At least twice</td><td>Lower shadow against the real body, in a hammer or hanging man</td></tr>
+<tr><td class="n">Four or more</td><td>Red candles before a bullish engulfing, for a likely reversal</td></tr>
+<tr><td class="n">Midpoint, half</td><td>Dark cloud: red closes below the midpoint. Piercing: green covers at least half</td></tr>
+<tr><td class="n">2, and 3 or more</td><td>Points for a trendline; three or more make it more reliable. A triangle's lines run along at least two swing highs and lows</td></tr>
+<tr><td class="n">0 to 100; 70 and 30</td><td>RSI scale; overbought above 70, oversold below 30</td></tr>
+<tr><td class="n">44–45 and 50–55</td><td>RSI rarely falls below 44–45 in a bull market, rarely rises above 50–55 in a bear market</td></tr>
+<tr><td class="n">14 bars; 25</td><td>ADX default setting; below 25 is a weak trend or no trend. Scale 0 to 100</td></tr>
+<tr><td class="n">100; 5–6 years</td><td>RSC is normalised to 100; above it the stock is outperforming. Time frame for the RSC</td></tr>
+<tr><td class="n">20 periods</td><td>OBV 20, the average the OBV line is read with</td></tr>
+<tr><td class="n">24,350; 1300</td><td>Nifty support, May to Sep 2025. Reliance resistance, Oct 2021 to Jul 2023; breakout Jan 2024</td></tr>
+<tr><td class="n">16,900</td><td>Nifty bottom of March 2023 in the sample case; peak September 2024</td></tr></table></div>
+<h2 style="margin-top:2rem">The eight candlestick patterns</h2>
+<div class="tw"><table><tr><th>Pattern</th><th>Candles</th><th>Where</th><th>Signal</th><th>Key rule</th></tr>
+<tr><td><b>Hammer</b></td><td>1</td><td>After a decline</td><td>Bullish</td><td>Lower shadow at least twice the body; needs the price to move up after it</td></tr>
+<tr><td><b>Hanging man</b></td><td>1</td><td>After an up move</td><td>Bearish</td><td>Same shape; next candle must close lower</td></tr>
+<tr><td><b>Bullish engulfing</b></td><td>2</td><td>After four or more red candles</td><td>Bullish</td><td>Large green body engulfs the small red body</td></tr>
+<tr><td><b>Bearish engulfing</b></td><td>2</td><td>After a price advance</td><td>Bearish</td><td>Red body engulfs the green body; ignore in choppy markets</td></tr>
+<tr><td><b>Piercing</b></td><td>2</td><td>Bottom of the congestion area</td><td>Bullish</td><td>Gap, then green covers at least half of the red</td></tr>
+<tr><td><b>Dark cloud cover</b></td><td>2</td><td>Top of the congestion area</td><td>Bearish</td><td>Gap up, then red closes below the midpoint of the green</td></tr>
+<tr><td><b>Morning star</b></td><td>3</td><td>After a fall</td><td>Bullish</td><td>Tall red, small body with long wicks, tall green</td></tr>
+<tr><td><b>Evening star</b></td><td>3</td><td>In an uptrend</td><td>Bearish</td><td>Large green, small body, large red closing near the centre of the first</td></tr></table></div>
+<div class="keep"><h2 style="margin-top:2rem">Six indicators at a glance</h2>
+<div class="tw"><table><tr><th>Indicator</th><th>What it tells</th><th>Levels</th><th>Signal to remember</th></tr>
+<tr><td><b>Moving average</b></td><td>The trend, smoothed; lagging</td><td>13, 21, 34 EMA</td><td>Uptrend: Price &gt; 13 &gt; 21 &gt; 34</td></tr>
+<tr><td><b>MACD</b></td><td>Shift in momentum</td><td>26, 12, 9 EMA; zero baseline</td><td>Buy when the fast crosses the slow, both rising. Do not trade the zero line</td></tr>
+<tr><td><b>RSI</b></td><td>Speed and magnitude of recent price changes</td><td>0–100; 70 and 30</td><td>Divergence: early buy or sell. Best in a trading range</td></tr>
+<tr><td><b>ADX</b></td><td>Strength of the trend, not direction</td><td>14 bars; 25</td><td>+DMI over −DMI with a rising ADX: buy</td></tr>
+<tr><td><b>RSC</b></td><td>A stock against a benchmark</td><td>100</td><td>Long below 100, then up through 100: a good buy</td></tr>
+<tr><td><b>OBV</b></td><td>Cumulative volume, by direction of the close</td><td>OBV 20</td><td>OBV 1 crosses a rising OBV 20 on the upside: buy</td></tr></table></div></div>
+<h2 style="margin-top:2rem">Look-alikes</h2>
+<div class="tw"><table>
+<tr><td><b>Hammer / hanging man</b></td><td>After a decline, bullish / after an up move, bearish</td></tr>
+<tr><td><b>Piercing / dark cloud cover</b></td><td>Bottom of the congestion area / top of it. Both have two candles</td></tr>
+<tr><td><b>Ascending / descending triangle</b></td><td>Same resistance and higher lows / same lows and lower highs</td></tr>
+<tr><td><b>Flag / pennant</b></td><td>Rectangle / small triangle. Both follow a flagpole</td></tr>
+<tr><td><b>Support / resistance</b></td><td>Floor, demand / ceiling, supply</td></tr>
+<tr><td><b>Breakout / false breakout</b></td><td>Decisive, with volume / quickly reverses and traps traders</td></tr>
+<tr><td><b>Correction / relief rally</b></td><td>Secondary trend in a bull market / in a bear market</td></tr>
+<tr><td><b>RSI / RSC</b></td><td>One security's own momentum, 0 to 100 / a stock against a benchmark, around 100</td></tr>
+<tr><td><b>Bullish / bearish divergence</b></td><td>Price makes a new low, RSI does not / price makes a new high, RSI does not</td></tr>
+<tr><td><b>Point and figure / Renko / Heikin-Ashi</b></td><td>Ignores time and volume / bricks of a fixed price move / averaged candles</td></tr></table></div>
+<h2 style="margin-top:2rem">Follow the workbook in the exam</h2>
+<ul><li>The symmetrical triangle "is also known as a wedge"</li><li>The MACD is "the difference between 26 EMA and the 12 EMA", and its 9 EMA is the "slow line"</li><li>The RSC is "also known as the Relative Strength Indicator or Price Relative Indicator"</li><li>+DMI and −DMI are "Directional Moving Indicators"</li><li>A crossover of the MACD zero baseline should not be used for trading</li><li>The MACD is a leading indicator only "at times"; moving averages are lagging; the RSI "can be" a lead indicator</li></ul>
+<h2 style="margin-top:2rem">Memory hooks</h2>
+<ul><li>Price and volume: nothing else goes into a chart</li><li>Same candle, different place: hammer at the bottom, hanging man at the top</li><li>Stars have three candles; clouds and piercings have two</li><li>Height of the triangle, width of the channel: both are added at the breakout</li><li>Broken floor becomes a ceiling</li><li>ADX says how strong, the DMI lines say which way</li><li>RSI for a range, moving averages for a trend</li><li>Volume leads price</li><li>A guide, not a guarantee</li></ul>
+<!--/REV-->
