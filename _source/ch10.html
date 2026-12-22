@@ -1,0 +1,365 @@
+<!--NAME-->Valuation Principles<!--/NAME-->
+<!--NOTES-->
+<style>
+.two table{width:100%}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.t td{font-weight:700;border-top:1px solid var(--ink)}
+.case table{font-size:.86rem;width:100%}.case td,.case th{padding:.22rem .5rem .22rem 0}.case td+td,.case th+th{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+#at td:last-child{font-weight:700;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+@media(max-width:640px){.case table{font-size:.74rem}.case td,.case th{padding:.2rem .3rem .2rem 0}.case .tw{margin:0 -.5rem}}
+@media print{.two,.trap,.flow,p,li,.keep{break-inside:avoid}.pb{break-before:page}.viz{margin:.5rem 0}table{font-size:8.3pt}td,th{padding-top:.2rem;padding-bottom:.2rem}body{font-size:8.8pt}details.chk{margin-top:.45rem;padding:.3rem .7rem}#rev td,#rev th{padding-top:.12rem;padding-bottom:.12rem}#rev h2{margin-top:.75rem!important}#rev li{margin:.04rem 0}.pl label,.pl .np{display:none}#w1 svg{max-height:128px}#all .viz{break-inside:auto}}
+</style>
+<h1>What is a business worth?</h1>
+<p class="meta">Chapter 10 carries 12 of the 100 marks. Workbook pages 198–217.</p>
+<p>Chapters 6 to 9 studied the industry, the business and its numbers. This chapter turns all of that into one question: is the share cheap or expensive at today's price? There are two families of answers. One works out a value from future cash flows. The other compares the price with earnings and assets. Many questions are sums, so learn each formula with one small example. Text <mark>marked like this</mark> is what you should be able to recall without looking.</p>
+<div class="map">
+<a href="#price"><b>Why value at all?</b><span>Price and value, three approaches</span></a>
+<a href="#dcf"><b>Value from cash flows</b><span>DCF, Gordon, FCFE, FCFF, WACC</span></a>
+<a href="#pe"><b>Value from comparison</b><span>Yields, P/E, PEG, EV multiples, P/B</span></a>
+<a href="#relative"><b>Using it with care</b><span>Peers and deals, SOTP, key points</span></a>
+</div>
+
+<section id="price" data-t="Price and value">
+<h2>Price is what you pay, value is what you get</h2>
+<p class="pg">Workbook 10.1–10.3, pages 198–199</p>
+<div class="two"><div><h3>Price</h3><p>Available from the stock market and <b>known to all</b>. Seth Klarman: price is set by <mark>the most panicked seller</mark>.</p></div><div><h3>Value</h3><p>Based on the analysis of the valuer <b>at a point in time</b>. Klarman: value is determined by <mark>cash flows and assets</mark>.</p></div></div>
+<ul><li>"Price is what you pay and value is what you get" is <mark>Warren Buffett</mark>'s line.</li><li>No formula gives a precise value, because the inputs are uncertain. With proper due diligence the result is at best an <mark>educated estimate</mark>.</li><li>So valuation is called <mark>an art as well as a science</mark>. It needs knowledge, experience and professional judgement.</li></ul>
+<h3>Why valuations are done</h3>
+<p>Buying a business, selling a business, mergers and acquisitions, a general sense of value for the owners, fair treatment of stakeholders in an <mark>equity swap</mark>, and accounting, taxation, regulatory and legal needs.</p>
+<p>Whatever the reason, the purpose is the same: <mark>relate price to value</mark> and decide if the asset is fairly priced, over-priced or under-priced. Because the inputs are uncertain, valuers usually present <b>several scenarios</b> that show how the value moves when the main inputs change.</p>
+<h3>Two sources of value</h3>
+<p>Buffett: "There are only two sources of value in a business: <mark>Earnings and Assets</mark>." Every asset gives periodic earnings and then one final inflow when it is sold.</p>
+<div class="tw"><table><tr><th>Asset</th><th>Periodic earnings</th><th>Final inflow</th></tr>
+<tr><td>Bond</td><td>Coupons</td><td>Redemption or sale</td></tr>
+<tr><td>Share</td><td>Dividends</td><td>Sale proceeds</td></tr>
+<tr><td>Real estate</td><td>Rent</td><td>Appreciated value on sale</td></tr>
+<tr><td>Business</td><td>Earnings (cash flows)</td><td>Sale of tangible and intangible assets, if earnings die down</td></tr></table></div>
+<ul><li><b>Lenders think the same way.</b> They first check that the cash flows can repay the loan. <mark>Collateral is only a fall-back</mark>, not the primary consideration.</li><li>Assets may be worth a lot less than the balance sheet shows, but <mark>liabilities must be settled in full</mark>.</li></ul>
+</section>
+
+<section id="approaches" data-t="Three approaches">
+<h2>Three ways to value an asset</h2>
+<p class="pg">Workbook 10.4, pages 199–200</p>
+<div class="tw"><table><tr><th>Approach</th><th>The asset is worth</th><th>Remember</th></tr>
+<tr><td><b>Cost based</b></td><td>What it would cost to <b>create</b> it</td><td>Only for a buyer who can choose between <mark>buying and making</mark>. Not for financial investors. <mark>Strategic investors</mark> may use it. Needs technical assessment by <b>engineers</b></td></tr>
+<tr><td><b>Cash flow based</b> (intrinsic)</td><td>What an investor would pay for the <b>cash flows</b> it generates</td><td>Cash flows are discounted at the return the investor expects</td></tr>
+<tr><td><b>Selling price based</b> (relative)</td><td>What <b>similar assets</b> sell for</td><td>Uses ratios such as P/E, P/B, EV/EBITDA</td></tr></table></div>
+<p>The chapter leaves the cost approach here and discusses the other two.</p>
+<h3>Two kinds of intrinsic valuation</h3>
+<div class="two"><div><h3>Risk neutral</h3><p>Adjust the <b>cash flows</b> by the probability of getting them. Then discount at the <mark>risk-free rate</mark>. <mark>Insurance companies</mark> are typically valued this way (embedded value, appraisal value).</p></div><div><h3>Real world</h3><p>Take the <b>most likely</b> cash flow. Discount it at the <mark>risk-free rate plus a risk premium</mark> for the uncertainty.</p></div></div>
+<div class="trap"><p><b>Common trap.</b> Both handle risk, but in different places. Risk neutral puts it in the <b>cash flows</b>. Real world puts it in the <b>discount rate</b>.</p></div>
+<details class="chk"><summary>Check yourself: a cement company wants a plant in the south. It can build one or buy a rival's. Which approach can it use that a stock market investor cannot?</summary><p>The cost based approach. It has a choice between making and buying, and it is a strategic investor. A financial investor cannot build and run a plant, so cost means little to that investor.</p></details>
+</section>
+
+<section id="dcf" data-t="DCF and the dividend model">
+<h2>Discounted cash flow: money later is worth less today</h2>
+<p class="pg">Workbook 10.5, pages 200–202</p>
+<p>The workbook asks you to revise present value before this section. One line is enough:</p>
+<p class="f">Present value = Cash flow ÷ (1 + rate)<sup>years</sup></p>
+<p>Rs 121 due in 2 years, at 10%, is worth 121 ÷ 1.10 ÷ 1.10 = <b>Rs 100</b> today. The value of any asset is the present value of <b>all</b> its future cash flows.</p>
+<div class="viz pl"><h4>The workbook's bond</h4><p>It pays 9% a year on Rs 1,00,000 and is redeemed at face value after 10 years. <span class="np">Change the return that investors expect.</span></p>
+<label>Return expected <input type="range" id="br" min="5" max="13" step="0.5" value="9"><output id="obr"></output></label>
+<div id="w1" data-alt="A curve of the bond's value against the return investors expect. At 9 percent the value equals the face value of 1,00,000 rupees. At lower rates the value is higher and at higher rates it is lower"></div>
+<p class="f" id="fb"></p><p class="say" id="sb"></p></div>
+<ul><li>Coupon rate = expected return: value = <mark>face value</mark>. Expected return <b>higher</b>: value is <b>less</b>. Lower: value is more.</li><li>So when interest rates in the economy rise, <mark>bond prices fall</mark> (workbook sample question 1).</li><li>Replace the bond with a share: coupons become <b>dividends</b>, redemption becomes <b>sale proceeds</b>. But for a bond the amount and timing are certain. For equity both are <mark>unknown and uncertain</mark>.</li></ul>
+<div class="keep"><p>DCF is the most appropriate approach when <b>three things</b> are known with certainty:</p>
+<ul><li>the <mark>stream of future cash flows</mark></li><li>the <mark>timings</mark> of these cash flows</li><li>the <mark>rate of return expected by investors</mark>, called the discount rate</li></ul></div>
+<p>For a business, the cash flows are <b>free cash flows</b>: inflows over outflows at each point in time. The two factors that drive the value are the <mark>expected cash flows and the discount rate</mark>. Analysts who differ on either get different values. Since neither can be measured with certainty, DCF comes with a significant error of judgement and can be <b>very sensitive</b> to some inputs.</p>
+<h3>Three DCF models</h3>
+<div class="tw"><table><tr><th>Model</th><th>What is discounted</th><th>Discount rate</th><th>Suits</th></tr>
+<tr><td>Dividend discount (DDM)</td><td>Expected dividends</td><td>Cost of equity</td><td><mark>Mature companies in defensive industries</mark> that pay regular, substantial dividends</td></tr>
+<tr><td>Free cash flow to equity (FCFE)</td><td>Cash left for equity holders</td><td>Cost of equity</td><td>Companies in a <mark>high growth</mark> phase, and those that pay no dividend</td></tr>
+<tr><td>Free cash flow to firm (FCFF)</td><td>Cash left for all providers of capital</td><td>WACC</td><td>Companies with <mark>no objective debt policy</mark></td></tr></table></div>
+<h3>Dividend discount and the Gordon growth model</h3>
+<p>Unlike a bond, a share in theory lives for ever, and dividends are <b>not contractual</b>. So the model needs assumptions. The Gordon growth model, also called the <mark>perpetual growth model</mark>, assumes the dividend grows at one constant rate for ever.</p>
+<p class="f">P = D<sub>1</sub> ÷ (k − g)</p>
+<p>D<sub>1</sub> is the dividend expected <mark>at the end of the year</mark>, k is the cost of equity and g is the growth rate. The model assumes <mark>g is lower than k</mark>.</p>
+<p><b>Example.</b> Next dividend Rs 6, cost of equity 12%, growth 7%. P = 6 ÷ (0.12 − 0.07) = 6 ÷ 0.05 = <b>Rs 120</b>.</p>
+<div class="trap"><p><b>Common trap.</b> If the question gives the dividend <b>just paid</b> (D<sub>0</sub>), grow it first: D<sub>1</sub> = D<sub>0</sub> × (1 + g). Paid Rs 5, growth 8%, k = 12%: D<sub>1</sub> = 5.40 and P = 5.40 ÷ 0.04 = Rs 135, not Rs 125.</p></div>
+<div class="viz live"><h4>Gordon growth model</h4><p>Move one slider at a time. Watch what happens as growth comes close to the cost of equity.</p>
+<label>Next dividend, D1 <input type="range" id="gd" min="1" max="20" step="1" value="6"><output id="ogd"></output></label>
+<label>Cost of equity, k <input type="range" id="gk" min="8" max="20" step="0.5" value="12"><output id="ogk"></output></label>
+<label>Growth, g <input type="range" id="gg" min="0" max="12" step="0.5" value="7"><output id="ogg"></output></label>
+<p class="f" id="gf"></p><p class="say" id="sg"></p></div>
+<details class="chk"><summary>Check yourself: a share is expected to pay Rs 4 next year, growing 5% a year for ever. Investors want 13%. What is it worth, and what if they wanted 15%?</summary><p>At 13%: 4 ÷ (0.13 − 0.05) = Rs 50. At 15%: 4 ÷ 0.10 = Rs 40. A higher required return lowers the value, just as with the bond.</p></details>
+</section>
+
+<section id="fcf" data-t="FCFE, FCFF, terminal value">
+<h2>Free cash flow: when dividends do not tell the story</h2>
+<p class="pg">Workbook 10.5, pages 202–204</p>
+<p>DDM cannot be used for a company that pays no dividend. Good companies may pay little because they reinvest. The workbook's example is <mark>Alphabet</mark> (Google's parent), which it says has never paid a dividend. So analysts discount the cash that <b>could</b> be paid out.</p>
+<p class="meta">Workbook note: Alphabet has paid dividends since 2024. In the exam, follow the workbook.</p>
+<div class="two"><div><div class="tw"><table><tr><th>FCFE, from the cash flow statement</th><th class="n">Rs crore</th></tr>
+<tr><td>Operating cash flow</td><td class="n">450</td></tr>
+<tr><td>(−) Capital expenditure</td><td class="n">−200</td></tr>
+<tr><td>(−) Interest payments</td><td class="n">−100</td></tr>
+<tr><td>(+/−) Net borrowings / (repayments)</td><td class="n">+50</td></tr>
+<tr class="t"><td>Free cash flow to equity</td><td class="n">200</td></tr></table></div></div>
+<div><div class="tw"><table><tr><th>FCFF, from the cash flow statement</th><th class="n">Rs crore</th></tr>
+<tr><td>Operating cash flow</td><td class="n">450</td></tr>
+<tr><td>(−) Capital expenditure</td><td class="n">−200</td></tr>
+<tr><td>(−) Tax benefit on interest payments</td><td class="n">−30</td></tr>
+<tr><td>&nbsp;</td><td class="n"></td></tr>
+<tr class="t"><td>Free cash flow to firm</td><td class="n">220</td></tr></table></div></div></div>
+<p class="meta">The numbers are made up for these notes: interest 100, tax rate 30%, so the tax benefit on interest is 30. Workbook slip: the last row of its FCFF table is printed as "Free cash flow to equity".</p>
+<p><b>FCFF by the indirect method</b>, which analysts often use:</p>
+<p class="f">FCFF = EBIT × (1 − tax rate) + Depreciation and non-cash charges − Increase in non-cash working capital − Capital expenditure</p>
+<p>With EBIT 500, depreciation 100 and working capital up by 30: 500 × 0.70 + 100 − 30 − 200 = <b>220</b>, the same answer. A <b>decrease</b> in working capital, or the sale of an asset, is added. Other non-cash charges added back are <mark>amortisation and loss on sale of assets</mark>. A <b>gain</b> on sale of assets is deducted.</p>
+<div class="tw"><table><tr><th></th><th>FCFE</th><th>FCFF</th></tr>
+<tr><td>Whose cash</td><td>Equity shareholders only</td><td>All sources of capital. It is taken <mark>before any cash flow to any source of capital</mark></td></tr>
+<tr><td>Discounted at</td><td><mark>Cost of equity</mark></td><td><mark>WACC</mark></td></tr>
+<tr><td>Gives</td><td>Value of equity</td><td>Value of the firm</td></tr>
+<tr><td>Weak point</td><td>Net borrowings cannot be estimated objectively <mark>unless the company has an objective debt policy</mark>. Guessing them biases the value</td><td>One more step is needed to reach equity</td></tr></table></div>
+<p class="f">Value of equity = Value of the firm − Minority interest − Preferred share capital − Interest-bearing debt</p>
+<p>Minority interest is the stake of outside shareholders in a subsidiary that the parent controls. To reach <b>enterprise value</b>, the workbook deducts <mark>surplus cash, cash equivalents and short-term investments</mark> from the firm value, since the operations do not need them. Its case study uses the same link the other way round: <b>equity = EV − debt + cash</b>.</p>
+<h3>Two stages and the terminal value</h3>
+<p>A company in its high growth phase cannot be given one growth rate for ever. Its present growth is unsustainable and <mark>may even be higher than the cost of capital</mark>, which breaks the Gordon formula. So the value is found in two parts.</p>
+<p class="f">Value = PV of the cash flows in the high growth phase + PV of the terminal value</p>
+<div class="viz pl"><h4>A two-stage valuation</h4><p>FCFF is forecast at Rs 100, 120 and 140 crore for three years. After that it grows at a constant rate for ever. <span class="np">Change the two rates.</span></p>
+<label>WACC <input type="range" id="tk" min="8" max="15" step="0.5" value="10"><output id="otk"></output></label>
+<label>Growth after year 3 <input type="range" id="tg" min="2" max="6" step="0.5" value="5"><output id="otg"></output></label>
+<div id="w2" data-alt="Four bars show the present value of the cash flow of year 1, year 2, year 3 and of the terminal value. The terminal value bar is many times longer than the other three together"></div>
+<p class="f" id="tf"></p><p class="say" id="st"></p></div>
+<ul><li>The terminal value is usually found with the <b>perpetual growth model</b>, with FCFE or FCFF in place of the dividend. It is a value at the end of the high growth phase, so it <mark>has to be discounted further to its present value</mark>.</li><li>The perpetual growth rate is often <mark>capped at the long-term nominal GDP growth rate</mark> of the markets the company works in. A business cannot grow faster than the economy for ever. The analyst may use a lower rate.</li><li>The other way: <mark>EBITDA (or EBIT) at the end of the high growth period × an EV/EBITDA (or EV/EBIT) multiple</mark> taken from comparable firms. This is the expected sale value of the business.</li><li>A rudimentary forecast extrapolates historical growth. Analysts refine it with the internal determinants of growth: <mark>the proportion of earnings ploughed back and the return on equity</mark>.</li></ul>
+<details class="chk"><summary>Check yourself: FCFF in the last high-growth year is Rs 200 crore. Growth after that is 5% and WACC is 13%. What is the terminal value at that date?</summary><p>Next year's FCFF = 200 × 1.05 = 210. Terminal value = 210 ÷ (0.13 − 0.05) = Rs 2,625 crore. It must still be discounted to today.</p></details>
+</section>
+
+<section id="wacc" data-t="Discount rate">
+<h2>The discount rate: CAPM and WACC</h2>
+<p class="pg">Workbook 10.5, pages 204–205</p>
+<p>The discount rate should reflect the <mark>risk in the cash flows</mark>, and so what investors expect to earn.</p>
+<ul><li><b>Cost of debt (Kd):</b> the prevailing interest rate for borrowers of <mark>comparable credit quality</mark>.</li><li><b>Cost of equity (Ke):</b> the return required by the company's common shareholders. It is generally computed with the Capital Asset Pricing Model, which links <mark>risk and expected return</mark>.</li></ul>
+<p class="f">Ke = Rf + β × (Rm − Rf)</p>
+<div class="tw"><table><tr><th>Term</th><th>Meaning</th></tr>
+<tr><td>Rf</td><td>Risk-free rate of return</td></tr>
+<tr><td>Rm</td><td>Return expected on a stock market portfolio</td></tr>
+<tr><td>β (beta)</td><td><mark>Sensitivity of the stock's return to the market's return</mark>. A proxy for systematic risk, reflecting both business risk and financial risk</td></tr>
+<tr><td>Rm − Rf</td><td><mark>Market risk premium</mark> (MRP)</td></tr>
+<tr><td>β × (Rm − Rf)</td><td>The workbook calls this the <mark>equity risk premium</mark>: what the investor gets over the risk-free rate</td></tr></table></div>
+<p><b>Example.</b> Rf 6%, Rm 12%, beta 1.5. Ke = 6% + 1.5 × (12% − 6%) = 6% + 9% = <b>15%</b>.</p>
+<p class="f">WACC = Ke × We + Kd × (1 − Tax) × Wd</p>
+<p>We = Equity ÷ (Equity + Debt) and Wd = Debt ÷ (Equity + Debt). <mark>Only the cost of debt is multiplied by (1 − tax)</mark>.</p>
+<p><b>Example.</b> Ke 15%, Kd 10%, tax 30%, capital 60% equity and 40% debt. WACC = 15% × 0.60 + 10% × 0.70 × 0.40 = 9% + 2.8% = <b>11.8%</b>.</p>
+<div class="viz live"><h4>From beta to WACC</h4><p>Risk-free rate 6%, market return 12%, tax rate 30%. Change the rest.</p>
+<label>Beta <input type="range" id="wb" min="0.5" max="2" step="0.1" value="1.5"><output id="owb"></output></label>
+<label>Cost of debt <input type="range" id="wk" min="6" max="14" step="0.5" value="10"><output id="owk"></output></label>
+<label>Share of debt <input type="range" id="wd" min="0" max="80" step="5" value="40"><output id="owd"></output></label>
+<div class="flow"><div><span>Cost of equity</span><b id="x1"></b><span>6% + β × 6%</span></div><div><span>Debt, after tax</span><b id="x2"></b><span>Kd × (1 − 30%)</span></div><div><span>WACC</span><b id="x3"></b><span>weighted by capital</span></div></div>
+<p class="f" id="wf"></p><p class="say" id="sw"></p></div>
+<div class="trap"><p><b>Common trap.</b> Match the cash flow with its rate. <b>FCFF with WACC</b> gives the value of the firm. <b>FCFE or dividends with the cost of equity</b> gives the value of equity. A DCF done without rigour in the cash flows and the rate gives an erroneous answer.</p></div>
+<details class="chk"><summary>Check yourself: Rf 7%, market risk premium 6%, beta 0.5. Debt costs 10%, tax is 25%, and the company is funded half by debt. What is the WACC?</summary><p>Ke = 7% + 0.5 × 6% = 10%. After-tax debt = 10% × 0.75 = 7.5%. WACC = 10% × 0.5 + 7.5% × 0.5 = 8.75%.</p></details>
+</section>
+
+<section id="pe" data-t="Dividend yield, P/E, PEG">
+<h2>Relative valuation: what you pay against what you get</h2>
+<p class="pg">Workbook 10.6–10.7.3, pages 205–208</p>
+<p>DCF is complicated and rests on assumptions. The simpler way is to compare <b>what we pay</b> (the price) with <b>what we get</b> (earnings and assets). This gives <mark>not an absolute value, but a sense of cheap or expensive</mark>, which is enough for a buy, sell or hold call.</p>
+<div class="viz"><h4>Sample Ltd, used for every ratio below</h4><p class="meta" style="margin:0 0 .4rem">Made up for these notes. It is not in the workbook.</p>
+<div class="two"><div><div class="tw"><table><tr><th>Per share</th><th class="n">Rs</th></tr>
+<tr><td>Market price</td><td class="n">300</td></tr><tr><td>Earnings per share (EPS)</td><td class="n">20</td></tr><tr><td>Dividend per share (DPS)</td><td class="n">6</td></tr><tr><td>Book value per share</td><td class="n">100</td></tr><tr><td>Expected growth in earnings</td><td class="n">12%</td></tr></table></div></div>
+<div><div class="tw"><table><tr><th>Whole company</th><th class="n">Rs crore</th></tr>
+<tr><td>Shares (crore)</td><td class="n">10</td></tr><tr><td>Sales</td><td class="n">2,500</td></tr><tr><td>EBITDA, and EBIT</td><td class="n">500, 400</td></tr><tr><td>Net profit, and net worth</td><td class="n">200, 1,000</td></tr><tr><td>Debt, and cash</td><td class="n">1,000, 200</td></tr></table></div></div></div></div>
+<h3>Dividend yield and price to dividend</h3>
+<p class="f">Dividend yield = Dividend per share ÷ Current price</p>
+<p>Sample Ltd: 6 ÷ 300 = <b>2%</b>. Turned over, the <b>price to dividend ratio</b> is 300 ÷ 6 = 50 times: <mark>what the market pays for a rupee of dividend</mark>.</p>
+<div class="tw"><table><tr><th>Workbook table: dividend Rs 5</th><th class="n">Price 50</th><th class="n">100</th><th class="n">150</th><th class="n">200</th></tr>
+<tr><td>Dividend yield</td><td class="n">10%</td><td class="n">5%</td><td class="n">3.33%</td><td class="n">2.5%</td></tr>
+<tr><td>Price to dividend</td><td class="n">10</td><td class="n">20</td><td class="n">30</td><td class="n">40</td></tr></table></div>
+<ul><li><b>Against bonds.</b> A bond with a 10% coupon, taxed at 30%, gives <mark>7% after tax</mark>. At Rs 50 the share gives 10%, and its return can also rise if earnings go up. A bond is just redeemed at face value. At Rs 200 the 2.5% yield is clearly inferior.</li><li>Equity yields above bond yields: <mark>equity is cheap</mark>, typical when markets are down. In bull markets equity yields are far below bond yields.</li><li>A yield higher than peers <b>may</b> be a value pick. But a high payout can also mean <mark>limited avenues for expansion</mark>, which limits capital appreciation.</li><li><b>Companion variables</b> are the fundamentals to check against a market ratio. P/E goes with the <mark>growth rate or ROE</mark>. EV/EBITDA goes with <mark>ROI</mark>. They tell a bargain from a weak business.</li></ul>
+<p class="meta">Workbook note: it treats the dividend as a post-tax return. Dividends are now taxed in the investor's hands, but the exam follows the workbook.</p>
+<h3>Earnings yield and P/E</h3>
+<p>When dividend yields are low, analysts go "a step higher" to earnings.</p>
+<p class="f">Earnings yield = EPS ÷ Current price &nbsp;&nbsp;&nbsp; P/E = Current price ÷ EPS</p>
+<p>Sample Ltd: 20 ÷ 300 = <b>6.67%</b>, and 300 ÷ 20 = <b>15 times</b>. The two are reciprocals. The P/E is <mark>the amount invested to receive 1 unit of profit</mark>.</p>
+<ul><li>The ordinary P/E uses <b>historical</b> EPS. The <mark>forward P/E uses forecasted EPS</mark>.</li><li>All else constant, a higher P/E than peers and the market is <b>expensive</b>. A lower one is <b>undervalued</b>.</li><li>But <mark>higher growth potential or lesser risk deserves a premium</mark>. Lower growth or higher risk deserves a discount. Investors also pay up for an expected turnaround.</li><li>Earnings are for a <b>period</b> and price is at a <b>point</b>. Investors look ahead, so if this year's EPS is unduly low or high they compare on <mark>next year's expected earnings</mark>.</li></ul>
+<h3>PEG: the P/E adjusted for growth</h3>
+<p class="f">PEG = (Current price ÷ EPS) ÷ Growth rate</p>
+<p>The term was coined by <mark>Peter Lynch</mark>. How much premium a fast grower deserves is subjective, and PEG puts a number on it. <mark>PEG below 1: may be treated as undervalued</mark>. Lynch also warned that high growth may not continue for very long. Sample Ltd: 15 ÷ 12 = <b>1.25</b>.</p>
+<div class="tw"><table><tr><th>Workbook example</th><th class="n">A Ltd</th><th class="n">B Ltd</th></tr>
+<tr><td>EPS, and price</td><td class="n">Rs 10, Rs 120</td><td class="n">Rs 10, Rs 140</td></tr>
+<tr><td>P/E</td><td class="n"><b>12 times</b></td><td class="n">14 times</td></tr>
+<tr><td>Expected growth</td><td class="n">10%</td><td class="n">15%</td></tr>
+<tr class="t"><td>PEG</td><td class="n">1.2</td><td class="n">0.93</td></tr></table></div>
+<p>A looks better on P/E. Once growth is factored in, <mark>B is the better investment</mark>.</p>
+<p class="meta">Workbook slip: it prints "A stock with a PE ratio is seen as overvalued". It means a stock with a PEG ratio above 1.</p>
+<details class="chk"><summary>Check yourself: price Rs 195, EPS Rs 13. What are the P/E and the earnings yield?</summary><p>P/E = 195 ÷ 13 = 15 times. Earnings yield = 13 ÷ 195 = 6.67%. This is workbook sample question 2.</p></details>
+</section>
+
+<section id="ev" data-t="EV multiples">
+<h2>EV multiples: valuing the whole firm</h2>
+<p class="pg">Workbook 10.7.4–10.7.5, pages 208–209</p>
+<p>Equity gets what is left after everyone else is paid. So EPS, and with it <mark>P/E and PEG, depend on the capital structure</mark>. A retail investor has no major say on it, but a controlling shareholder can change it. An <b>acquirer</b> therefore wants ratios that are <mark>neutral to capital structure</mark>.</p>
+<p class="f">EV = Value of equity + Value of debt − Cash and cash equivalents</p>
+<p>Sample Ltd: market capitalisation 300 × 10 = 3,000. EV = 3,000 + 1,000 − 200 = <b>Rs 3,800 crore</b>.</p>
+<div class="tw"><table><tr><th>Ratio</th><th>Use it when</th><th>Sample Ltd</th></tr>
+<tr><td>EV/EBITDA</td><td><mark>Capital-intensive industries</mark>. Historical cost of assets and the depreciation method differ between companies, and EBITDA is before depreciation</td><td>3,800 ÷ 500 = <b>7.6 times</b></td></tr>
+<tr><td>EV/EBIT</td><td><mark>Other industries</mark></td><td>3,800 ÷ 400 = <b>9.5 times</b></td></tr>
+<tr><td>EV/Sales</td><td>Profit is <b>negative</b>, or the company has only just broken even and profit is far below potential. <mark>Sales can never be negative</mark></td><td>3,800 ÷ 2,500 = <b>1.52 times</b></td></tr></table></div>
+<ul><li>Lower than peers is attractive, all else constant. Higher growth or lesser risk again earns a premium.</li><li>EV/Sales suits only a company that is <mark>likely to turn profitable and stay so</mark>.</li><li>Loss-making with no turnaround in sight: its "going concern" nature is doubtful, so value it at <mark>liquidation value</mark>.</li></ul>
+<details class="chk"><summary>Check yourself: market capitalisation Rs 900 crore, debt Rs 400 crore, cash Rs 100 crore, EBITDA Rs 150 crore. What is EV/EBITDA?</summary><p>EV = 900 + 400 − 100 = Rs 1,200 crore. EV/EBITDA = 1,200 ÷ 150 = 8 times. Dividing only the 900 by EBITDA gives a wrong 6 times.</p></details>
+</section>
+
+<section id="assets" data-t="Asset-based measures">
+<h2>Relative valuation: assets</h2>
+<p class="pg">Workbook 10.8, pages 209–213</p>
+<p>Now assets take the place of earnings. Two returns on book value come first. Sample Ltd: ROE = 200 ÷ 1,000 = <b>20%</b>. ROCE = 400 ÷ (1,000 + 1,000) = <b>20%</b>.</p>
+<p class="f">ROE = Net profit ÷ Net worth &nbsp;&nbsp;&nbsp; ROCE = EBIT ÷ (Debt + Net worth)</p>
+<h3>Price to book value</h3>
+<p class="f">P/B = Market capitalisation ÷ Book value of equity = Price per share ÷ Book value per share</p>
+<p>P/E asks what you pay for a unit of profit. P/B asks what you pay for a <mark>unit of net assets</mark>. Sample Ltd: 300 ÷ 100 = <b>3 times</b>.</p>
+<div class="tw"><table><tr><th>Type of company</th><th>Can book value be trusted?</th></tr>
+<tr><td><b>Financial sector</b></td><td>Yes. Most assets are <mark>monetary</mark>, so book value is close to fair value. <mark>P/B is preferred here</mark></td></tr>
+<tr><td>Capital-intensive</td><td>Often not. <b>Historical cost</b> accounting</td></tr>
+<tr><td>Services and technology</td><td>No. <mark>Human capital and self-generated intellectual property</mark> are not on the balance sheet</td></tr></table></div>
+<ul><li>Accounting is <b>conservative</b>, so book value is often used for a conservative value of equity, even for non-financial companies.</li><li>Lower P/B is attractive, all else constant. But a <mark>higher ROE deserves a premium</mark>: the equity is used more efficiently.</li></ul>
+<div class="tw"><table><tr><th>Workbook example (Rs lakh)</th><th class="n">AFB Finance</th><th class="n">LKH Finance</th></tr>
+<tr><td>Total equity: share capital + premium + reserves</td><td class="n">9,900</td><td class="n">8,000</td></tr>
+<tr><td>Book value per share (÷ 50 lakh shares)</td><td class="n">Rs 198</td><td class="n">Rs 160</td></tr>
+<tr><td>Market price</td><td class="n">Rs 200</td><td class="n">Rs 175</td></tr>
+<tr class="t"><td>P/B</td><td class="n">1.01</td><td class="n">1.09</td></tr></table></div>
+<p><mark>AFB is less expensive</mark>, though its share price is higher. In practice compare with the <b>industry average</b>, not one peer. If the industry is fragmented and outliers pull the mean up, check <mark>both the mean and the median</mark>.</p>
+<h3>EV to capital employed</h3>
+<p class="f">EV to capital employed = EV ÷ (Total equity + Total debt)</p>
+<p>ROCE is earned on <b>book</b> capital. If you pay a multiple of that capital, your own return is the ROCE divided by the multiple.</p>
+<p><b>Workbook example.</b> Net worth Rs 1,00,000, debt Rs 1,00,000, no cash, market capitalisation Rs 5,00,000, ROCE 45%. Capital employed = 2,00,000. EV = 5,00,000 + 1,00,000 = 6,00,000, which is <b>3 times</b> capital employed. The buyer earns 45% ÷ 3 = <mark>15%</mark>. An investor who wants at least 20% will pay no more than 45 ÷ 20 = <mark>2.25 times</mark>, which is Rs 4,50,000.</p>
+<div class="viz live"><h4>What do you earn on the money you pay?</h4><p>It opens with the workbook example. Change the ROCE or the multiple paid.</p>
+<label>ROCE of the business <input type="range" id="cr" min="10" max="60" step="1" value="45"><output id="ocr"></output></label>
+<label>EV ÷ capital employed <input type="range" id="cm" min="1" max="5" step="0.25" value="3"><output id="ocm"></output></label>
+<div class="flow"><div><span>ROCE</span><b id="e1"></b><span>on book capital</span></div><div><span>You pay</span><b id="e2"></b><span>times the capital</span></div><div><span>Your return</span><b id="e3"></b><span>ROCE ÷ multiple</span></div></div>
+<p class="say" id="se"></p></div>
+<h3>NAV and other metrics</h3>
+<div class="tw"><table><tr><th>Metric</th><th>What it is</th><th>Used for</th></tr>
+<tr><td>Net asset value (NAV)</td><td><mark>Market value</mark> of assets − liabilities. Book value uses book figures instead. Can be shown per share</td><td>Asset-heavy businesses: <mark>real estate, shipping, aviation</mark></td></tr>
+<tr><td>Price / Embedded value</td><td>Embedded value = present value of expected net future cash flows (probability adjusted) from <mark>policies currently in force</mark></td><td><mark>Life insurance</mark></td></tr>
+<tr><td>Price / Adjusted book value</td><td>ABV = fair value of assets − fair value of liabilities. Also counts <mark>off balance sheet items</mark></td><td><mark>NBFCs</mark></td></tr>
+<tr><td>EV / Capacity</td><td>An operating metric in place of a financial one</td><td>Start-ups and special situations: a large <mark>steel plant out of operation</mark>, valued on production capacity</td></tr>
+<tr><td>Users, transactions</td><td>Number of users, number or value of transactions on the website or app</td><td>An e-commerce start-up</td></tr></table></div>
+<details class="chk"><summary>Check yourself: a lender has 2 crore shares, total equity of Rs 500 crore and a share price of Rs 300. What is its P/B?</summary><p>Book value per share = 500 ÷ 2 = Rs 250. P/B = 300 ÷ 250 = 1.2 times. The same answer comes from market capitalisation of 600 ÷ equity of 500.</p></details>
+</section>
+
+<section id="all" data-t="Every yardstick at once">
+<h2>Every yardstick on one company</h2>
+<div class="viz pl"><h4>Sample Ltd: every ratio from one price</h4><p class="np">Nothing in the business changes: EPS 20, dividend 6, book value 100, growth 12%. Only the price moves.</p>
+<label>Share price <input type="range" id="ap" min="100" max="600" step="10" value="300"><output id="oap"></output></label>
+<div class="tw" id="at"></div><p class="say np" id="sa"></p></div>
+</section>
+
+<section id="relative" data-t="Peers, deals, SOTP, new age">
+<h2>Using multiples: peers, deals and parts</h2>
+<p class="pg">Workbook 10.9–10.11, pages 213–214</p>
+<p>Relative valuation is intuitive. To price an <b>apartment</b> you look at what comparable apartments in the locality sold for. It is <mark>quick, with limited computations and assumptions</mark>. But it carries the <mark>current mood of the market</mark>, which may be too optimistic or pessimistic. So look at the maximum, minimum and average, over the company's own history of several years and across peers and the industry.</p>
+<div class="two"><div><h3>Trading multiples</h3><p>Come from the <b>stock market</b>: the prices at which comparable companies trade.</p></div><div><h3>Transaction multiples</h3><p>Come from <b>similar deals</b> completed in the recent past. <mark>More relevant</mark>: someone was actually willing to acquire the asset at that value, so they are relatively more authentic.</p></div></div>
+<h3>Sum-of-the-parts (SOTP)</h3>
+<p>Some companies are a bundle of businesses under one umbrella: <mark>ITC, L&amp;T</mark>. Treat each vertical as an independent business, value it on its own earnings and assets, and then <mark>simply add up</mark>.</p>
+<div class="viz"><h4>A made-up conglomerate, Rs crore</h4><div id="w3" data-alt="Three businesses valued separately. Consumer goods: EBITDA 500 at 20 times is 10,000. Hotels: EBITDA 200 at 12 times is 2,400. Paper: EBITDA 300 at 6 times is 1,800. Together 14,200 crore rupees"></div><p>One multiple for the whole group would be wrong for every part. Each business gets the multiple of its own peers.</p></div>
+<h3>New age businesses</h3>
+<ul><li>For e-commerce and tech companies (the workbook names WhatsApp, Zomato, LinkedIn, Facebook), people use new parameters: <mark>eyeballs, page reviews, footfall, ARPU, number of users</mark>.</li><li>As Buffett would say, all of these must <mark>ultimately translate into profits for owners</mark>.</li><li>Without that visibility, the valuation lasts only while there is a story, people believe it and a next buyer is available. Then it falls "like a pack of cards", as in the <mark>.com boom of 2000–2001</mark>.</li></ul>
+</section>
+
+<section id="objectivity" data-t="Objectivity and key points">
+<h2>How far to trust the number</h2>
+<p class="pg">Workbook 10.12–10.13, page 214</p>
+<ul><li>Valuation looks objective because of all the computation. It is <mark>very subjective</mark>: the inputs have no generally accepted standards.</li><li>It is <mark>not timeless</mark>. It can change dramatically when the circumstances of the business change.</li><li>A complicated quantitative model does not make the value precise. It gives only a <mark>false impression of preciseness</mark>.</li></ul>
+<div class="keep"><h3>Important considerations</h3>
+<div class="tw"><table><tr><th>Point</th><th>Remember</th></tr>
+<tr><td>Earning power and book value</td><td>High earning power: book value matters less. <mark>Low earning power: book value becomes very important</mark></td></tr>
+<tr><td>A share is part ownership</td><td>To value a share, value the <b>entire business</b></td></tr>
+<tr><td>EV or market capitalisation</td><td><mark>EV is the true value of the firm for a private owner</mark></td></tr>
+<tr><td>P/E of a leveraged firm</td><td>May be <b>deceptive</b>. Look at the debt</td></tr>
+<tr><td>Which accounts</td><td><mark>Consolidated</mark>, not just standalone</td></tr>
+<tr><td>ROE or EPS</td><td>Focus on <mark>ROE, not EPS</mark>. EPS does not account for retained earnings</td></tr>
+<tr><td>Leverage</td><td>Improves ROE, but excessive leverage is risky</td></tr>
+<tr><td>ROCE or ROE</td><td><mark>ROCE reflects the true return on capital</mark>. ROE can be manipulated by high leverage</td></tr>
+<tr><td>ROCE and ROE together</td><td>Should be closely knit. A wide gap should trigger investigation</td></tr></table></div></div>
+<h3>Which tool for which company</h3>
+<div class="tw"><table><tr><th>Situation</th><th>The workbook points to</th></tr>
+<tr><td>Mature, defensive, pays regular and substantial dividends</td><td>Dividend discount model</td></tr>
+<tr><td>High growth phase, little or no dividend</td><td>FCFE, in two stages</td></tr>
+<tr><td>No objective debt policy</td><td>FCFF, discounted at WACC</td></tr>
+<tr><td>Acquisition target, or the acquirer's view</td><td>EV/EBITDA if capital-intensive. Otherwise EV/EBIT</td></tr>
+<tr><td>Loss-making, but likely to turn profitable</td><td>EV/Sales</td></tr>
+<tr><td>Loss-making, no turnaround in sight</td><td>Liquidation value</td></tr>
+<tr><td>Banks and other financial companies</td><td>Price to book value</td></tr>
+<tr><td>Real estate, shipping, aviation</td><td>Net asset value</td></tr>
+<tr><td>Life insurer</td><td>Price / Embedded value. Risk neutral valuation</td></tr>
+<tr><td>NBFC</td><td>Price / Adjusted book value</td></tr>
+<tr><td>Idle plant, start-up</td><td>EV/Capacity, users, transactions</td></tr>
+<tr><td>Conglomerate</td><td>Sum-of-the-parts</td></tr>
+<tr><td>Strategic buyer who could also build</td><td>Cost based valuation</td></tr></table></div>
+<details class="chk"><summary>Check yourself: a company's ROE is 30% and its ROCE is 11%. What should the analyst suspect?</summary><p>High leverage. ROE can be pushed up by debt, while ROCE shows the true return on all capital. The two should be closely knit, so the gap calls for investigation.</p></details>
+</section>
+
+<section id="sums" data-t="Case study sums">
+<h2>Sums from the workbook's case study</h2>
+<p class="pg">Workbook sample questions, pages 215–217</p>
+<p>The case study gives two companies with one year of history and one year of estimates. These are the methods it needs. All of them are in the Numericals practice.</p>
+<div class="tw"><table><tr><th>Asked for</th><th>Method</th></tr>
+<tr><td>Why one P/E is higher</td><td>Work out EPS growth for each. Higher growth justifies a higher P/E. Size or leverage does not</td></tr>
+<tr><td>PEG from two years of EPS</td><td>Growth = next year's EPS ÷ this year's EPS − 1. PEG = P/E on next year's earnings ÷ growth</td></tr>
+<tr><td>Market capitalisation</td><td>P/E × Net profit, both of the same year</td></tr>
+<tr><td>EV/EBITDA from market capitalisation</td><td>(Market cap + Debt − Cash) ÷ EBITDA</td></tr>
+<tr><td>Fair price at a premium to peers</td><td>Peer P/E × (1 + premium) × EPS</td></tr>
+<tr><td>Fair value of equity from a fair EV/EBITDA</td><td>Multiple × EBITDA − Debt + Cash</td></tr></table></div>
+<p class="meta">Workbook slip: one question gives a market cap of "Rs 36,000 crores" although the table is in Rs lakh. Read it as Rs 36,000 lakh.</p>
+</section>
+<div class="noprint"><h2>Ready?</h2><p>Read the revision sheet once, then take the chapter test. Aim for 75% or more.</p><div class="acts"><button class="btn" data-go="rev">Revision sheet</button><button class="btn p" data-go="test">Go to the test</button></div></div>
+<!--/NOTES-->
+<!--REV-->
+<h1>Revision sheet</h1>
+<p class="meta">Five minutes, just before a test or on exam day.</p>
+<h2 style="margin-top:2rem">Formulas</h2>
+<div class="tw"><table>
+<tr><td>Present value</td><td>Cash flow ÷ (1 + rate)<sup>years</sup></td></tr>
+<tr><td>Gordon growth model</td><td>P = D1 ÷ (k − g). D1 = D0 × (1 + g). Needs g below k</td></tr>
+<tr><td>FCFE</td><td>Operating cash flow − Capital expenditure − Interest payments ± Net borrowings</td></tr>
+<tr><td>FCFF, workbook table</td><td>Operating cash flow − Capital expenditure − Tax benefit on interest payments</td></tr>
+<tr><td>FCFF, indirect</td><td>EBIT × (1 − tax) + Depreciation and non-cash charges − Increase in non-cash working capital − Capital expenditure</td></tr>
+<tr><td>Two-stage value</td><td>PV of cash flows in the high growth phase + PV of terminal value</td></tr>
+<tr><td>Terminal value</td><td>Next year's cash flow ÷ (discount rate − g), or EBITDA × EV/EBITDA multiple</td></tr>
+<tr><td>Value of equity</td><td>Value of firm − Minority interest − Preferred share capital − Interest-bearing debt</td></tr>
+<tr><td>Cost of equity (CAPM)</td><td>Ke = Rf + β × (Rm − Rf)</td></tr>
+<tr><td>WACC</td><td>Ke × We + Kd × (1 − Tax) × Wd</td></tr>
+<tr><td>Dividend yield</td><td>DPS ÷ Price. Price to dividend = Price ÷ DPS</td></tr>
+<tr><td>Earnings yield</td><td>EPS ÷ Price</td></tr>
+<tr><td>P/E</td><td>Price ÷ EPS = Market capitalisation ÷ Net profit</td></tr>
+<tr><td>PEG</td><td>P/E ÷ Growth rate</td></tr>
+<tr><td>EV</td><td>Value of equity + Value of debt − Cash and cash equivalents</td></tr>
+<tr><td>Equity from EV</td><td>EV − Debt + Cash</td></tr>
+<tr><td>ROE, ROCE</td><td>Net profit ÷ Net worth. EBIT ÷ (Debt + Net worth)</td></tr>
+<tr><td>P/B</td><td>Market capitalisation ÷ Book value of equity = Price ÷ Book value per share</td></tr>
+<tr><td>EV to capital employed</td><td>EV ÷ (Total equity + Total debt)</td></tr>
+<tr><td>Return on money paid</td><td>ROCE ÷ (EV to capital employed)</td></tr>
+<tr><td>NAV</td><td>Market value of assets − Liabilities</td></tr>
+<tr><td>Fair price from peers</td><td>Peer P/E × (1 ± premium or discount) × EPS</td></tr></table></div>
+<h2 style="margin-top:2.4rem">Names and numbers to remember</h2>
+<div class="tw"><table>
+<tr><td>Seth Klarman</td><td>Price is set by the most panicked seller. Value is determined by cash flows and assets</td></tr>
+<tr><td>Warren Buffett</td><td>"Price is what you pay and value is what you get." Two sources of value: earnings and assets</td></tr>
+<tr><td>Peter Lynch</td><td>Coined PEG. Below 1: undervalued. High growth may not last long</td></tr>
+<tr><td>Workbook bond</td><td>9% coupon, 10 years, Rs 1,00,000. At 9% expected return it is worth Rs 1,00,000</td></tr>
+<tr><td>Dividend table</td><td>Dividend Rs 5. Price 50: 10% and 10 times. Price 200: 2.5% and 40 times</td></tr>
+<tr><td>Bond after tax</td><td>10% coupon at 30% tax = 7%</td></tr>
+<tr><td>PEG example</td><td>A: P/E 12, growth 10%, PEG 1.2. B: P/E 14, growth 15%, PEG 0.93. B is better</td></tr>
+<tr><td>P/B example</td><td>AFB: BVPS 198, price 200, P/B 1.01. LKH: BVPS 160, price 175, P/B 1.09. AFB is cheaper</td></tr>
+<tr><td>EV to capital employed</td><td>ROCE 45%, EV 3 times capital: return 15%. For 20%: at most 2.25 times, Rs 4,50,000</td></tr>
+<tr><td>Perpetual growth rate</td><td>Capped at long-term nominal GDP growth</td></tr>
+<tr><td>Examples</td><td>Alphabet: no dividend. ITC, L&amp;T: SOTP. .com boom 2000–2001</td></tr></table></div>
+<h2 class="pb" style="margin-top:2.4rem">Easily confused</h2>
+<div class="tw"><table>
+<tr><td>Price or value</td><td>Known to all from the market. Or one valuer's estimate at a point in time</td></tr>
+<tr><td>Risk neutral or real world</td><td>Probability-adjusted cash flows at the risk-free rate. Or most likely cash flows at risk-free rate plus premium</td></tr>
+<tr><td>FCFE or FCFF</td><td>Cash for equity holders, at cost of equity. Cash for all capital, at WACC</td></tr>
+<tr><td>D0 or D1</td><td>Dividend just paid. Dividend expected at the end of the year: the formula needs this one</td></tr>
+<tr><td>Market risk premium or equity risk premium</td><td>Rm − Rf. Or β × (Rm − Rf), in the workbook's wording</td></tr>
+<tr><td>Dividend yield or earnings yield</td><td>DPS ÷ price. EPS ÷ price</td></tr>
+<tr><td>P/E or forward P/E</td><td>Historical EPS. Forecasted EPS</td></tr>
+<tr><td>EV/EBITDA or EV/EBIT</td><td>Capital-intensive industries. Other industries</td></tr>
+<tr><td>Market capitalisation or EV</td><td>Value of equity only. Equity + debt − cash: the true value for a private owner</td></tr>
+<tr><td>Book value or NAV</td><td>Assets at book figures. Assets at market value</td></tr>
+<tr><td>Embedded value or adjusted book value</td><td>Life insurers. NBFCs</td></tr>
+<tr><td>Trading or transaction multiples</td><td>From stock market prices. From completed deals: more relevant</td></tr>
+<tr><td>ROE or ROCE</td><td>Can be lifted by leverage. The true return on capital</td></tr></table></div>
+<h2 style="margin-top:2.4rem">Memory hooks</h2>
+<ul><li>Rates up, bond price down. Required return up, share value down</li><li>Gordon needs the <b>next</b> dividend, and growth below the cost of equity</li><li>The terminal value is a future value. Discount it too</li><li>Tax adjustment in WACC: on <b>debt only</b></li><li>FCFF goes with WACC. FCFE and dividends go with cost of equity</li><li>Yield is the P/E turned upside down</li><li>PEG below 1: cheap for its growth</li><li>Losses: EV/Sales if it will recover, liquidation value if it will not</li><li>P/B for banks. NAV for land, ships and aircraft. Embedded value for life insurers</li><li>Pay 3 times the capital and you earn one third of the ROCE</li><li>Lower share price does not mean cheaper share</li><li>A complicated model gives a false impression of preciseness</li></ul>
+<div class="acts noprint"><button class="btn p" data-go="test">Go to the test</button></div>
+<!--/REV-->
