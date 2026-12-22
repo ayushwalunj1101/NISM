@@ -182,7 +182,7 @@ bank: [
  'The analyst checks whether the necessary controls are in place to prevent inappropriate governance actions.'],
 ['mgmt', 'Corporate Governance considers which aspect of the Management?',
  ['Integrity', 'Profitability', 'Efficiency', 'All three: integrity, profitability and efficiency'],
- 'Workbook sample question 2. The workbook says integrity cannot be analysed directly, so analysts look at the corporate governance structure. Profitability and efficiency are studied through financial analysis. The workbook\'s last option reads "All of the above", and some may argue for it, so this one is kept out of the chapter test.', 'practice'],
+ 'Workbook sample question 2. The workbook says integrity cannot be analysed directly, so analysts look at the corporate governance structure. Profitability and efficiency are studied through financial analysis. The workbook\'s last option reads "All of the above", but the workbook marks Integrity as the answer.'],
 ['mgmt', 'What does the workbook say about the educational qualification of the top management?',
  ['It does not necessarily give a definitive answer on competency', 'It is the single most reliable test of management competency there is', 'It should never be looked at by an analyst', 'It matters only for the Chief Financial Officer'],
  'It is often looked at, but many other factors affect competency.'],
